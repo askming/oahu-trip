@@ -50,6 +50,23 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 .day li.leg span:first-child { border-left: 2px dotted #d6c4a0; height: 14px; }
 .howto { font-size: 12px; color: var(--ink-soft); margin: 0 2px 8px; }
 .note { color: var(--ink-soft); font-size: 11px; margin-top: 8px; line-height: 1.5; }
+/* recommended places (not tied to a day) */
+#places { position: fixed; bottom: 16px; left: 364px; right: 250px; width: max-content; margin: 0 auto; z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center;
+          background: var(--paper); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 8px; border-radius: 14px; border: 1px solid #ffffff66;
+          box-shadow: 0 6px 18px #3b2a1a22; max-width: calc(100vw - 614px); scrollbar-width: none; }
+#places::-webkit-scrollbar { display: none; }
+#places .lbl { font-size: 12px; color: var(--ink-soft); font-weight: 600; white-space: nowrap; padding: 0 2px; }
+#places button { border: 1.5px solid transparent; background: #ffffff8c; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+#places button.on { border-color: var(--c, var(--ink-soft)); background: #fffaf0; }
+#places button:not(.on) { opacity: .55; }
+#places button i { font-style: normal; color: var(--ink-soft); font-size: 11px; margin-left: 2px; }
+.poi { width: 26px; height: 26px; border-radius: 50%; background: #fffaf0; border: 2.5px solid var(--c); box-shadow: 0 2px 6px #3b2a1a3a; font-size: 14px; line-height: 1;
+       display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; transition: transform .15s, opacity .2s; }
+.poi:hover, .poi.sel { transform: scale(1.3); }
+.poi.hid { visibility: hidden; }
+body:not([data-day=""]) .poi { opacity: .5; }
+body:not([data-day=""]) .poi.sel { opacity: 1; }
+#info .cat { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; border: 1.5px solid var(--c); margin-right: 6px; }
 /* 3D labels */
 .pin { width: 26px; height: 26px; border-radius: 50%; background: var(--hi); color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;
        border: 2.5px solid #fffaf0; box-shadow: 0 3px 8px #3b2a1a44; pointer-events: auto; cursor: pointer; }
@@ -84,7 +101,7 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 #welcome .a { display: block; font: italic 700 54px/1.05 "Hoefler Text", "Georgia", serif; letter-spacing: .5px; }
 #welcome .w { display: block; font: italic 500 26px/1.3 "Hoefler Text", "Georgia", serif; }
 @media (max-width: 760px) {
-  #welcome { top: calc(56px + env(safe-area-inset-top)); left: 50%; width: 92vw; }
+  #welcome { top: calc(72px + env(safe-area-inset-top)); left: 50%; width: 92vw; }
   #welcome .a { font-size: 42px; } #welcome .w { font-size: 21px; }
 }
 @media (max-width: 760px) {
@@ -113,6 +130,10 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
   .pin { width: 30px; height: 30px; font-size: 13px; }
   .region { font-size: 12px; }
   #tip { display: none !important; }
+  #places { left: 8px; right: 8px; width: auto; margin: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: none; top: calc(8px + env(safe-area-inset-top)); bottom: auto; padding: 5px 6px; border-radius: 14px; }
+  #places .lbl { display: none; }
+  .poi { width: 26px; height: 26px; font-size: 14px; }
+
 }
 </style>
 <script type="importmap">{ "imports": {
@@ -132,6 +153,7 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
   <p class="note">⭐ = fixed reservation. Drive times are OpenStreetMap estimates without traffic. Pins are approximate; Han no Daidokoro and Mikiya locations are approximate. Height exaggerated ×3.5. · <a href="flat.html" style="color:var(--hi)">Flat map view</a></p>
 </aside>
 <div id="tip"></div>
+<div id="places" aria-label="Recommended places"></div>
 <div id="nav">
   <button data-a="left" title="Rotate left">↺</button><button data-a="right" title="Rotate right">↻</button>
   <button data-a="up" title="Tilt up (more top-down)">▲</button><button data-a="down" title="Tilt down (more side-on)">▼</button>
@@ -452,7 +474,7 @@ function parkAtStart(key) {
   placeCar(o.legs[0], 0); car.visible = true; markHere(key, -1);
 }
 const infoEl = document.getElementById('info'), infoBody = document.getElementById('infoBody');
-document.getElementById('infoClose').addEventListener('click', () => { infoEl.style.display = 'none'; });
+document.getElementById('infoClose').addEventListener('click', () => { infoEl.style.display = 'none'; if (poiSel) { poiSel.lab.element.classList.remove('sel'); poiSel = null; } });
 // fold state is remembered across stops (handy on phones: keep just the title + meta line visible)
 const infoFold = document.getElementById('infoFold');
 function setFold(on) { infoEl.classList.toggle('folded', on); infoFold.setAttribute('aria-expanded', String(!on)); try { sessionStorage.infoFolded = on ? '1' : ''; } catch (e) {} }
@@ -463,12 +485,84 @@ function showInfo(d, k) {
   const s = d.stops[k];
   if (!s || isHotel(s) || !s.info) { infoEl.style.display = 'none'; return; }
   const legMin = d.route.legs[k];
+  if (poiSel) { poiSel.lab.element.classList.remove('sel'); poiSel = null; }
   infoBody.innerHTML = `<h2>${s.n}. ${esc(s.name)}${s.fixed ? ' ⭐' : ''}</h2>
     <div class="meta">${d.label} · ${s.time}${TYPE[s.type] ? ' · ' + TYPE[s.type] : ''}${legMin != null ? ' · 🚗 ≈ ' + fmt(legMin) + ' from previous stop' : ''}</div>
     <div class="more"><p>${esc(s.info)}</p>${s.tips.length ? '<ul>' + s.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
     ${s.nearby && s.nearby.length ? '<div class="near">Nearby</div><ul>' + s.nearby.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
     <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>`;
   infoEl.style.display = 'block';
+}
+// ---------- recommended places from the guide (not on any day); filter by category, click to read the review
+const CATS = {
+  food:   { e: '🍜', n: 'Food',              c: '#e2553f' },
+  sweets: { e: '🍧', n: 'Sweets & coffee',   c: '#d86fa8' },
+  hike:   { e: '🥾', n: 'Hikes',             c: '#4f8a3c' },
+  beach:  { e: '🐠', n: 'Beaches & snorkel', c: '#2a8fc0' },
+  sight:  { e: '📸', n: 'Sights',            c: '#c98a1c' },
+  shop:   { e: '🛍️', n: 'Markets & shops',   c: '#7a62b8' },
+};
+const POIS = DATA.pois || [];
+const poiOn = Object.fromEntries(Object.keys(CATS).map(k => [k, true]));
+let poiSel = null, poiDirty = true;
+POIS.forEach(p => {
+  const c = CATS[p.cat]; if (!c) return;
+  const [x, z] = toXZ(p.lat, p.lng), y = Math.max(groundY(x, z), 0.02);
+  p.lab = withTip(label(c.e, 'poi', x, y + 0.45, z), `<b>${esc(p.name)}</b><br>${c.n}${p.area ? ' · ' + esc(p.area) : ''}<br><i>click for the review</i>`);
+  p.lab.element.style.setProperty('--c', c.c);
+  p.lab.element.addEventListener('click', e => { e.stopPropagation(); showPoi(p); });
+  scene.add(p.lab);
+});
+function showPoi(p) {
+  const c = CATS[p.cat];
+  if (poiSel) poiSel.lab.element.classList.remove('sel');
+  poiSel = p; p.lab.element.classList.add('sel'); p.lab.element.classList.remove('hid');
+  infoBody.innerHTML = `<h2>${c.e} ${esc(p.name)}</h2>
+    <div class="meta"><span class="cat" style="--c:${c.c}">${c.n}</span>${p.area ? esc(p.area) + ' · ' : ''}recommended, not on our plan</div>
+    <div class="more"><p>${esc(p.review)}</p>${p.tips && p.tips.length ? '<ul>' + p.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
+    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' Oahu')}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>`;
+  infoEl.style.display = 'block';
+  tip.style.display = 'none';
+}
+function applyPoiFilter() {
+  POIS.forEach(p => { if (p.lab) p.lab.visible = poiOn[p.cat]; });
+  poiDirty = true;
+  document.querySelectorAll('#places button[data-cat]').forEach(b => { b.classList.toggle('on', poiOn[b.dataset.cat]); b.setAttribute('aria-pressed', String(poiOn[b.dataset.cat])); });
+  document.querySelector('#places [data-all]')?.classList.toggle('on', Object.values(poiOn).every(Boolean));
+  if (poiSel && !poiOn[poiSel.cat]) { infoEl.style.display = 'none'; }
+}
+{
+  const counts = {}; POIS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+  const el = document.getElementById('places');
+  if (!POIS.length) el.style.display = 'none';
+  el.innerHTML = '<span class="lbl">Recommended:</span><button data-all class="on">All</button>' + Object.entries(CATS).filter(([k]) => counts[k]).map(([k, c]) =>
+    `<button data-cat="${k}" style="--c:${c.c}" aria-pressed="true">${c.e} ${c.n} <i>${counts[k]}</i></button>`).join('');
+  const allBtnP = el.querySelector('[data-all]');
+  allBtnP.addEventListener('click', () => { Object.keys(poiOn).forEach(q => poiOn[q] = true); applyPoiFilter(); });
+  el.querySelectorAll('button[data-cat]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.cat, all = Object.keys(poiOn).every(q => poiOn[q]);
+    // first tap from "all on" isolates that category; afterwards taps toggle; turning the last one off restores all
+    if (all) Object.keys(poiOn).forEach(q => poiOn[q] = q === k); else poiOn[k] = !poiOn[k];
+    if (!Object.values(poiOn).some(Boolean)) Object.keys(poiOn).forEach(q => poiOn[q] = true);
+    applyPoiFilter();
+  }));
+  applyPoiFilter();
+}
+// declutter: project markers to screen and hide ones that overlap a higher-priority marker (zoom in to reveal more)
+const POI_PRI = { sight: 0, beach: 1, hike: 2, shop: 3, food: 4, sweets: 5 };
+const poiOrder = POIS.filter(p => p.lab).sort((a, b) => POI_PRI[a.cat] - POI_PRI[b.cat]);
+const _v = new THREE.Vector3(); let lastDeclutter = 0; poiDirty = true;
+function declutter(now, force) {
+  if (!poiDirty && now - lastDeclutter < 120) return; lastDeclutter = now; poiDirty = false;
+  const kept = [], R2 = (MOBILE.matches ? 26 : 24) ** 2;
+  for (const p of poiOrder) {
+    if (!p.lab.visible) continue;
+    _v.copy(p.lab.position).project(camera);
+    const x = (_v.x + 1) * innerWidth / 2, y = (1 - _v.y) * innerHeight / 2;
+    const clash = p !== poiSel && kept.some(q => (q[0] - x) ** 2 + (q[1] - y) ** 2 < R2);
+    p.lab.element.classList.toggle('hid', clash);
+    if (!clash) kept.push([x, y]);
+  }
 }
 function driveTo(key, k) {
   const o = days[key]; const leg = o.legs[k]; if (!leg) return;
@@ -713,6 +807,7 @@ renderer.setAnimationLoop(() => {
   }
   const rbGoal = current === null && (!intro || rainbow.material.uniforms.sweep.value > 0) ? 1 : 0;
   rainbow.material.uniforms.op.value += (rbGoal - rainbow.material.uniforms.op.value) * 0.04;
+  declutter(now);
   renderer.render(scene, camera); labelRenderer.render(scene, camera);
 });
 window.__debug = { driveTo, select, endIntro, rainbow, rbSweep, get intro() { return intro; }, camera, controls };

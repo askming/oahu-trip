@@ -1,0 +1,1324 @@
+[
+ {
+  "name": "Senia",
+  "cat": "food",
+  "area": "Chinatown",
+  "lat": 21.3114,
+  "lng": -157.86352,
+  "review": "Inventive, Hawaiian-inspired fine dining that stays simple and delicious; polished service without pretension. The chef's tasting menu and the à la carte menu are both standouts.",
+  "tips": [
+   "Book a few weeks ahead",
+   "Island-dressy crowd"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Bar Podmore",
+  "cat": "food",
+  "area": "Downtown",
+  "lat": 21.3074,
+  "lng": -157.8613,
+  "review": "Swanky cocktail bar from the Senia team with creative drinks and small bites. Good for brunch or before/after-dinner drinks.",
+  "tips": [
+   "Reservations recommended"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Nami Kaze",
+  "cat": "food",
+  "area": "Iwilei",
+  "lat": 21.315,
+  "lng": -157.87,
+  "review": "Creative, elevated modern Japanese with big flavours and great service. Brunch is the highlight: Japanese breakfast set, People's Choice, walnut shrimp waffle.",
+  "tips": [
+   "Brunch edges out dinner"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Piggy Smalls",
+  "cat": "food",
+  "area": "Kakaʻako",
+  "lat": 21.2929,
+  "lng": -157.8519,
+  "review": "Sister restaurant to The Pig and the Lady, where the signature LFC (Laotian fried chicken) wings are also served at dinner.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Lucky Belly",
+  "cat": "food",
+  "area": "Chinatown",
+  "lat": 21.31171,
+  "lng": -157.8623,
+  "review": "Known as a ramen spot, but the Asian-twist appetizers are arguably even better than the entrées.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Bar Leather Apron",
+  "cat": "food",
+  "area": "Downtown",
+  "lat": 21.30801,
+  "lng": -157.86364,
+  "review": "Intimate speakeasy with some of the most creative cocktails on the island, many smoked, plus a huge whisky list. Sit at the bar so the bartenders can walk through each drink.",
+  "tips": [
+   "Reserve well ahead",
+   "Inside an office building; parking validated"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Liliha Bakery",
+  "cat": "sweets",
+  "area": "Liliha",
+  "lat": 21.32385,
+  "lng": -157.85808,
+  "review": "Iconic local bakery and diner, famous for coco puffs, with classic plates such as loco moco. The original location is said to taste best.",
+  "tips": [
+   "Waikīkī outposts at International Market Place (rooftop) and Waikīkī Walk"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kyung's Seafood",
+  "cat": "food",
+  "area": "Makiki",
+  "lat": 21.29912,
+  "lng": -157.84259,
+  "review": "Korean-owned seafood shop known for big, well-priced sashimi platters plus meat jun and mandu.",
+  "tips": [
+   "Take a sashimi platter to go for an ocean-view dinner"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Maguro Brothers",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.27969,
+  "lng": -157.82858,
+  "review": "Simple, very fresh sashimi and poke; order the sashimi deluxe or chutoro combo, or chutoro chirashi and toro bowls. Now at the Stix Asia food hall.",
+  "tips": [
+   "Line forms before the 5 pm opening",
+   "Original daytime stall in Chinatown (until ~4 pm)",
+   "Ao Gelato in the same food hall"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "UBAE",
+  "cat": "sweets",
+  "area": "Iwilei",
+  "lat": 21.32144,
+  "lng": -157.87611,
+  "review": "Ube everything: tarts, cheesecakes, cookies. Very photogenic.",
+  "tips": [
+   "Next door to Kamehameha Bakery"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kamehameha Bakery",
+  "cat": "sweets",
+  "area": "Iwilei",
+  "lat": 21.32147,
+  "lng": -157.87601,
+  "review": "Home of the famous purple poi malasadas/donuts, plus excellent guava and orange donuts and pastries. Eat one hot on the spot.",
+  "tips": [
+   "Go early; poi donuts sell out",
+   "Ask for the freshest batch"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Nisshodo Mochiya",
+  "cat": "sweets",
+  "area": "Iwilei",
+  "lat": 21.32094,
+  "lng": -157.87282,
+  "review": "Old-school, no-frills mochi maker in an industrial area; exceptionally soft, chewy mochi and chi chi dango. Strawberry daifuku is a safe pick.",
+  "tips": [
+   "Check hours; limited parking"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Fujiya Hawaiʻi",
+  "cat": "sweets",
+  "area": "McCully",
+  "lat": 21.29525,
+  "lng": -157.83297,
+  "review": "Another excellent mochi shop: soft and chewy, in a slightly more refined setting than the old-school options.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Asato Family Shop",
+  "cat": "sweets",
+  "area": "Waikīkī",
+  "lat": 21.27598,
+  "lng": -157.8252,
+  "review": "Specialist in Japanese-style sherbet, a local favourite and very refreshing after a hike. This Waikīkī outpost adds sherbet flights and shave ice; some unusual flavours are hit or miss.",
+  "tips": [
+   "Original shop in Kakaʻako sells out early"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Sugoi Bento",
+  "cat": "food",
+  "area": "Iwilei",
+  "lat": 21.32176,
+  "lng": -157.876,
+  "review": "Hearty local bento lunches; the garlic chicken with fried rice is the order.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Aliʻi Coffee Co.",
+  "cat": "sweets",
+  "area": "Downtown",
+  "lat": 21.31155,
+  "lng": -157.85973,
+  "review": "Favourite local coffee shop known for an outstanding breakfast sandwich (bacon jam, grilled onions) and an ube latte that isn't too sweet.",
+  "tips": [
+   "Second location in Waikīkī"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Helena's Hawaiian Food",
+  "cat": "food",
+  "area": "Kalihi",
+  "lat": 21.33089,
+  "lng": -157.86524,
+  "review": "One of the best places for authentic Hawaiian food. Get the pipikaula short ribs, kalua pig and fried butterfish.",
+  "tips": [
+   "Cash only",
+   "Long line but moves fast"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Moku Kitchen",
+  "cat": "food",
+  "area": "Kakaʻako",
+  "lat": 21.29841,
+  "lng": -157.86173,
+  "review": "Reliable spot for groups serving local-inspired (Hawaiian/Asian) American food.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kakaʻako Farmers Market",
+  "cat": "shop",
+  "area": "Kakaʻako",
+  "lat": 21.2925,
+  "lng": -157.8543,
+  "review": "Large Saturday farmers market with lots of food vendors; very crowded but parking is easy. Favourites: Sugah Papi's tropical fruit bowls, Hawaii 808 rainbow sandwich, Oma'o Man green smoothies.",
+  "tips": [
+   "Saturdays; go early",
+   "JOJA smashburger lines can exceed 2 hours"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Sing Cheong Yuan Bakery",
+  "cat": "sweets",
+  "area": "Chinatown",
+  "lat": 21.31197,
+  "lng": -157.86322,
+  "review": "Classic Chinatown bakery recommended for manapua (Hawaiian-style bao).",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Royal Kitchen",
+  "cat": "food",
+  "area": "Chinatown",
+  "lat": 21.3137,
+  "lng": -157.862,
+  "review": "Recommended for baked manapua, pork hash and half moons.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Chun Wah Kam Noodle Factory",
+  "cat": "food",
+  "area": "Ala Moana",
+  "lat": 21.29383,
+  "lng": -157.84823,
+  "review": "Local favourite for big, fluffy manapua.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Ala Moana Center",
+  "cat": "shop",
+  "area": "Ala Moana",
+  "lat": 21.29147,
+  "lng": -157.84378,
+  "review": "Huge open-air mall. Foodland Farms inside has an outstanding prepared-food and poke selection; the food courts include a Musubi Cafe Iyasume.",
+  "tips": [
+   "Late Dec–Jan 2: fukubukuro (lucky bag) sales with long lines",
+   "Iyasume food-court musubi 50% off an hour before close"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Fukuya Delicatessen",
+  "cat": "food",
+  "area": "Mōʻiliʻili",
+  "lat": 21.2912,
+  "lng": -157.81988,
+  "review": "Classic okazuya (Japanese-style deli); build a plate and try everything, especially the nori chicken katsu.",
+  "tips": [
+   "Morning hours"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Yama's Fish Market",
+  "cat": "food",
+  "area": "Mōʻiliʻili",
+  "lat": 21.2945,
+  "lng": -157.82551,
+  "review": "Go-to for Hawaiian plates and poke, plus haupia (coconut pudding) desserts.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Off the Hook Poke Market",
+  "cat": "food",
+  "area": "Mānoa",
+  "lat": 21.311,
+  "lng": -157.808,
+  "review": "Among the best poke on the island. The 9-type poke sampler (including tako) is the way to try everything.",
+  "tips": [
+   "Always a line but moves fast"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Waiʻoli Kitchen & Bake Shop",
+  "cat": "food",
+  "area": "Mānoa",
+  "lat": 21.31613,
+  "lng": -157.81228,
+  "review": "Garden oasis in upper Mānoa for breakfast and lunch with excellent pastries. The curry chicken salad in papaya stands out; the mac nut pancakes are less exciting.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kai Coffee Hawaii",
+  "cat": "sweets",
+  "area": "Waikīkī",
+  "lat": 21.27936,
+  "lng": -157.82833,
+  "review": "Excellent local coffee and a reliable alternative when other cafés have long lines. Try the cold brew or a mac nut latte with oat or coconut milk.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Musubi Cafe Iyasume",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.27898,
+  "lng": -157.83096,
+  "review": "The spam musubi destination with many varieties; favourites include tamago and shiso. Great to grab before a hike or a round-the-island drive.",
+  "tips": [
+   "Opens early",
+   "Pre-order online to skip the line"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Marugame Udon",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.2795,
+  "lng": -157.826,
+  "review": "Fresh-made udon, cafeteria style. Get the beef udon with egg, plus tempura and chicken karaage.",
+  "tips": [
+   "Line moves fast",
+   "Least wait between meals or ~30 min before close",
+   "'Soup' vs 'sauce' udon are different"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Island Vintage Coffee",
+  "cat": "sweets",
+  "area": "Waikīkī",
+  "lat": 21.27832,
+  "lng": -157.82867,
+  "review": "Hugely popular local café: the lilikoʻi açaí bowl and mac nut latte with coconut milk are standouts, and lunch (ahi sandwich on taro bun) is good too. Their shave-ice stand and wine bar are nearby.",
+  "tips": [
+   "Morning line can be 1–2 hrs; order online",
+   "Wine bar is reservation-only"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kona Coffee Purveyors",
+  "cat": "sweets",
+  "area": "Waikīkī",
+  "lat": 21.27882,
+  "lng": -157.82576,
+  "review": "Roaster supplying many top restaurants; very good coffee and b. patisserie pastries (black sesame kouign-amann).",
+  "tips": [
+   "Line is usually long"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "International Market Place",
+  "cat": "shop",
+  "area": "Waikīkī",
+  "lat": 21.278,
+  "lng": -157.8263,
+  "review": "Open-air shopping centre with gourmet food stalls (poke, chocolate, shave ice, tacos), good for groups with mixed tastes. Mitsuwa upstairs has bentos and sushi.",
+  "tips": [
+   "Mitsuwa marks sushi 50% off 1–2 hrs before close",
+   "Liliha Bakery on the rooftop level"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Holey Grail Donuts",
+  "cat": "sweets",
+  "area": "Waikīkī",
+  "lat": 21.2806,
+  "lng": -157.8275,
+  "review": "Small, carefully made taro-based donuts from a yellow food truck at the start of an alley.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Hawaiian Aroma Caffe",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.27774,
+  "lng": -157.82483,
+  "review": "Cute, popular breakfast/brunch spot: good açaí bowls, mac nut pancakes and lattes.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Izakaya Pau Hana",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.2803,
+  "lng": -157.82664,
+  "review": "Hole-in-the-wall izakaya in central Waikīkī with solid food.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "NatuRe Waikiki",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.28031,
+  "lng": -157.8268,
+  "review": "Surprisingly good tasting menu of Hawaiian/Japanese-inspired French cuisine, with wine or sake pairings.",
+  "tips": [
+   "Reservations recommended"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "ZIGU",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.28035,
+  "lng": -157.82684,
+  "review": "Good late-night Japanese (sushi, ramen, small plates) with indoor/outdoor seating that suits large groups.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "SKY Waikiki",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.2794,
+  "lng": -157.829,
+  "review": "Rooftop bar for drinks and sunset views; go for the setting, not the food.",
+  "tips": [
+   "First-come seating at the bar, or reserve early for a sunset view"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Maguro Spot",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.27648,
+  "lng": -157.82346,
+  "review": "Small, very fresh poke spot; the poke salad with salmon, tuna and marlin plus ikura and house dressing is a hit.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Waikiki Shokudo",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.28054,
+  "lng": -157.82783,
+  "review": "Upstairs izakaya that feels more Tokyo than Hawaiʻi; everything is good.",
+  "tips": [
+   "Family-friendly early (5 pm)"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "The Deck",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.2715,
+  "lng": -157.8215,
+  "review": "Rooftop restaurant at the Diamond Head end of Waikīkī with great views and decent food; a fun hangout with plenty of seating.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "House Without a Key",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.27748,
+  "lng": -157.83188,
+  "review": "Classic oceanfront spot with a 'nice view' Hawaiian-inspired American menu; touristy and pricey but very pretty, with good food.",
+  "tips": [
+   "Sunset is the time to go"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Sushi Sho",
+  "cat": "food",
+  "area": "Waikīkī",
+  "lat": 21.28262,
+  "lng": -157.82988,
+  "review": "Top-tier Edomae omakase (30+ courses) from chefs trained at the original Tokyo restaurant. A $30 chirashi bento to go is the budget alternative.",
+  "tips": [
+   "Very hard to book; call right at 5 pm HST, repeatedly",
+   "$$$$"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "88 Tees",
+  "cat": "shop",
+  "area": "Waikīkī",
+  "lat": 21.28,
+  "lng": -157.831,
+  "review": "Long-running local T-shirt shop with fun Hawaiʻi designs.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Duke's Lane Market",
+  "cat": "shop",
+  "area": "Waikīkī",
+  "lat": 21.27863,
+  "lng": -157.82743,
+  "review": "Small hidden lane of stalls between the big Waikīkī stores, selling clothing and souvenirs.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Aburiya Ibushi",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28071,
+  "lng": -157.81424,
+  "review": "Busy, lively izakaya specialising in Japanese grilled dishes; popular with locals.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Tonkatsu Tamafuji",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.275,
+  "lng": -157.81534,
+  "review": "Exceptional tonkatsu, light and crispy, on par with Tokyo. Get the regular tonkatsu set.",
+  "tips": [
+   "Reservations open months ahead; check for cancellations",
+   "Walk-in wait is long"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Ono Seafood",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28103,
+  "lng": -157.81385,
+  "review": "One of the island's top poke shops; get a poke bowl.",
+  "tips": [
+   "Always a line"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Waiola Shave Ice",
+  "cat": "sweets",
+  "area": "Kapahulu",
+  "lat": 21.28294,
+  "lng": -157.81358,
+  "review": "OG shave ice with arguably the softest, lightest ice on Oʻahu. Try guava, coconut and lilikoʻi with mac nut ice cream.",
+  "tips": [
+   "Original shop on Waiola St in Mōʻiliʻili"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Leonard's Bakery",
+  "cat": "sweets",
+  "area": "Kapahulu",
+  "lat": 21.28491,
+  "lng": -157.81328,
+  "review": "The iconic malasada shop. Plain is classic; haupia, guava and lilikoʻi custard fillings are great too.",
+  "tips": [
+   "Always a line but moves fast"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Ululani's Hawaiian Shave Ice",
+  "cat": "sweets",
+  "area": "Kapahulu",
+  "lat": 21.28429,
+  "lng": -157.81344,
+  "review": "Maui's famous shave ice, now on Oʻahu near Leonard's. Try the 'No Ka Oi' with mac nut ice cream and a snow cap.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Gina's Bar-B-Q",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28809,
+  "lng": -157.81483,
+  "review": "Korean plate lunch; handy when travellers want Korean food.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Bogart's Cafe",
+  "cat": "food",
+  "area": "Diamond Head",
+  "lat": 21.26882,
+  "lng": -157.81382,
+  "review": "Good breakfasts and açaí bowls on Monsarrat Ave.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Sweet E's Cafe",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28615,
+  "lng": -157.81359,
+  "review": "Well-loved traditional breakfast spot that doesn't disappoint.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Banán",
+  "cat": "sweets",
+  "area": "Diamond Head",
+  "lat": 21.26962,
+  "lng": -157.81044,
+  "review": "Delicious bowls served in a real papaya, plus 'healthier green' options.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Shimazu Shave Ice",
+  "cat": "sweets",
+  "area": "Kapahulu",
+  "lat": 21.27603,
+  "lng": -157.81448,
+  "review": "Very soft shave ice in enormous portions (a large is bigger than your head). Open later than many shave ice spots.",
+  "tips": [
+   "Pair with sunset at Queen's Surf Beach"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Cafe Morey's",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.26927,
+  "lng": -157.81292,
+  "review": "Bright, breezy breakfast spot best known for pancakes and fried rice.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Diamond Head Market & Grill",
+  "cat": "food",
+  "area": "Diamond Head",
+  "lat": 21.26982,
+  "lng": -157.8116,
+  "review": "Excellent plate lunches and bakery; the Okinawan sweet potato haupia pie is a must, and the scones are giant.",
+  "tips": [
+   "Call ahead to order for pickup"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kaimana Farm Cafe",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28303,
+  "lng": -157.81382,
+  "review": "Cute Japanese-Hawaiian lunch bowls with delicious sides.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Rainbow Drive-In",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.27594,
+  "lng": -157.81456,
+  "review": "Classic old-school plate-lunch drive-in.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Queen's Surf Beach",
+  "cat": "beach",
+  "area": "Waikīkī",
+  "lat": 21.2668,
+  "lng": -157.8228,
+  "review": "Faces due west: a great, relaxed spot to watch the sunset with plenty of parking and room to sit.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Honolulu Zoo",
+  "cat": "sight",
+  "area": "Waikīkī",
+  "lat": 21.27116,
+  "lng": -157.81892,
+  "review": "Solid family outing with a kids' zone and shady playground; includes animals native to Hawaiʻi.",
+  "tips": [
+   "Arrive at opening (10 am)",
+   "Kamaʻāina discount"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Diamond Head Luau",
+  "cat": "sight",
+  "area": "Waikīkī",
+  "lat": 21.26567,
+  "lng": -157.82172,
+  "review": "Small, intimate oceanfront luau known for organic, farm-to-table food and a beautiful sunset; the show is modest. Held at the Waikīkī Aquarium.",
+  "tips": [
+   "Aquarium entry included before the show",
+   "Check for Groupon or ask for price matching"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Hau Tree",
+  "cat": "food",
+  "area": "Diamond Head",
+  "lat": 21.26331,
+  "lng": -157.82138,
+  "review": "Beachfront restaurant with a lovely view and good food; family-friendly, with a strong burger and well-regarded brunch.",
+  "tips": [
+   "Valet ~$10"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Pipeline Bakeshop & Creamery",
+  "cat": "sweets",
+  "area": "Kaimukī",
+  "lat": 21.2832,
+  "lng": -157.7975,
+  "review": "Trendy, photogenic malasadas that are still delicious, plus ice cream.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Koko Head Cafe",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.2816,
+  "lng": -157.79957,
+  "review": "Top brunch pick with local favourites done brunch style: Koko Moco, cornflake French toast, volcano eggs, dumplings.",
+  "tips": [
+   "Reserve online or go early"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Mud Hen Water",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.2845,
+  "lng": -157.80217,
+  "review": "Delicious, creative shareable plates.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Miro Kaimuki",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.2847,
+  "lng": -157.80252,
+  "review": "Excellent tasting-menu restaurant for a special-occasion dinner.",
+  "tips": [
+   "Reservations needed"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Totoya Kaimuki",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.28179,
+  "lng": -157.79923,
+  "review": "Get the negitoro bowl. Other locations at Ala Moana and ʻAiea.",
+  "tips": [
+   "Closes mid-afternoon before dinner",
+   "Kaimukī takes reservations"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Moke's Bread & Breakfast",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.2822,
+  "lng": -157.8008,
+  "review": "Get the lilikoʻi pancakes, whatever else you order (the loco moco is good too).",
+  "tips": [
+   "Also in Kailua"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Fresh Catch",
+  "cat": "food",
+  "area": "Kapahulu",
+  "lat": 21.28812,
+  "lng": -157.81262,
+  "review": "Local poke favourite with a line out the door that moves fast; poke or ahi katsu plate lunch.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Tamura's Fine Wine & Liquors",
+  "cat": "food",
+  "area": "Kaimukī",
+  "lat": 21.28434,
+  "lng": -157.80132,
+  "review": "Liquor store with a great poke counter, better than the supermarkets.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kapa Hale",
+  "cat": "food",
+  "area": "Kāhala",
+  "lat": 21.2795,
+  "lng": -157.786,
+  "review": "Modern, Asian-influenced Hawaiian cooking from a chef with fine-dining pedigree; creative and tasty.",
+  "tips": [
+   "Reservations recommended"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Bubbies Homemade Ice Cream",
+  "cat": "sweets",
+  "area": "Hawaiʻi Kai",
+  "lat": 21.278,
+  "lng": -157.7055,
+  "review": "Known for mochi ice cream.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Guieb Cafe",
+  "cat": "food",
+  "area": "Iwilei",
+  "lat": 21.32733,
+  "lng": -157.87108,
+  "review": "Low-key Filipino-influenced local brunch near the airport. Get the ube pancakes or light mochi waffles; lobster and prime rib specials are good value.",
+  "tips": [
+   "Go early; specials run out",
+   "Can be warm inside"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Shige's Saimin Stand",
+  "cat": "food",
+  "area": "Wahiawā",
+  "lat": 21.49707,
+  "lng": -158.03074,
+  "review": "Classic, homemade-noodle saimin.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Dole Plantation",
+  "cat": "sight",
+  "area": "Wahiawā",
+  "lat": 21.52591,
+  "lng": -158.0378,
+  "review": "Not a must-see, but kids enjoy it; the train ride is a 15–20 min narrated tour. Don't miss the Dole Whip.",
+  "tips": [
+   "Back counters have shorter Dole Whip lines"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Island Snow",
+  "cat": "sweets",
+  "area": "Kailua",
+  "lat": 21.39695,
+  "lng": -157.73096,
+  "review": "Decent shave ice inside a surf shop, so you can browse while you wait.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Over Easy",
+  "cat": "food",
+  "area": "Kailua",
+  "lat": 21.39507,
+  "lng": -157.74304,
+  "review": "Good breakfast spot in Kailua town.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kono's",
+  "cat": "food",
+  "area": "Kailua",
+  "lat": 21.3922,
+  "lng": -157.74265,
+  "review": "Good Hawaiian food, known for kalua pig.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Lanikai Beach",
+  "cat": "beach",
+  "area": "Lanikai",
+  "lat": 21.39173,
+  "lng": -157.71481,
+  "review": "Postcard beach next to Kailua with the same fine sand and blue-green water; now very popular.",
+  "tips": [
+   "Neighbourhood parking only; obey signs"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Nā Mokulua",
+  "cat": "beach",
+  "area": "Lanikai",
+  "lat": 21.38962,
+  "lng": -157.69814,
+  "review": "Twin offshore islands reachable by kayak from Kailua/Lanikai through clear, shallow water, often with sea turtles. Roughly 3 hours round trip.",
+  "tips": [
+   "Rent from a Kailua kayak shop",
+   "Wear reef shoes",
+   "Respect seabird nesting areas"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Masa & Joyce",
+  "cat": "food",
+  "area": "Kāneʻohe",
+  "lat": 21.4065,
+  "lng": -157.799,
+  "review": "Traditional okazuya: hand rolls, chicken long rice, spam musubi and more.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Ted's Bakery",
+  "cat": "sweets",
+  "area": "Sunset Beach",
+  "lat": 21.67744,
+  "lng": -158.03639,
+  "review": "Famous for chocolate haupia pie.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Makua Banana Bread",
+  "cat": "sweets",
+  "area": "Pūpūkea",
+  "lat": 21.59409,
+  "lng": -158.10301,
+  "review": "Get the mochi banana bread.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Mike's Huli Chicken",
+  "cat": "food",
+  "area": "Kahuku",
+  "lat": 21.67782,
+  "lng": -157.95131,
+  "review": "Rotisserie huli chicken plates featured on Diners, Drive-Ins and Dives; juicy chicken with a standout sauce, plus good BBQ beef and sides.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Sunrise Shack",
+  "cat": "sweets",
+  "area": "Sunset Beach",
+  "lat": 21.6779,
+  "lng": -158.0405,
+  "review": "Bright food-truck stop for coffee, smoothies, bowls and donuts; carry them across to Sunset Beach Park.",
+  "tips": [],
+  "geo": "manual"
+ },
+ {
+  "name": "Kahuku Farms",
+  "cat": "shop",
+  "area": "Kahuku",
+  "lat": 21.68324,
+  "lng": -157.9604,
+  "review": "Family farm with fresh island fruit and produce, farm tours and a café; a good family lunch stop.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Sugah Daddeh's Kane Juice",
+  "cat": "sweets",
+  "area": "ʻAiea",
+  "lat": 21.38459,
+  "lng": -157.94523,
+  "review": "Refreshing sugar-cane juices in flavours like pineapple, calamansi and mango.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Ry's Poke Shack",
+  "cat": "food",
+  "area": "Kahuku",
+  "lat": 21.67763,
+  "lng": -157.95092,
+  "review": "Poke food truck that mixes poke to order rather than in the morning; featured on Street Food USA.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Ray's Kiawe Broiled Chicken",
+  "cat": "food",
+  "area": "Haleʻiwa",
+  "lat": 21.58829,
+  "lng": -158.10243,
+  "review": "Smoky kiawe-wood huli chicken sold from the Malama Market parking lot.",
+  "tips": [
+   "Weekends only"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Paʻalaʻa Kai Bakery",
+  "cat": "sweets",
+  "area": "Waialua",
+  "lat": 21.5686,
+  "lng": -158.10963,
+  "review": "Home of the 'snow puffy', a flaky cream puff dusted with powdered sugar.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Waimea Valley",
+  "cat": "hike",
+  "area": "Waimea",
+  "lat": 21.63637,
+  "lng": -158.0548,
+  "review": "Easy ~1-hour paved botanical-garden walk to a waterfall you can swim in (lifeguard on duty). Some downhill on the way in means uphill on the way back.",
+  "tips": [
+   "Admission fee; included with Toa Luau tickets",
+   "Skip the trolley and walk",
+   "Toa Luau next door: Polynesian luau with fire show, table-served dinner"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Shark's Cove",
+  "cat": "beach",
+  "area": "Pūpūkea",
+  "lat": 21.65132,
+  "lng": -158.06237,
+  "review": "Beautiful, fun snorkelling in a rocky cove (calmest in summer).",
+  "tips": [
+   "Water shoes essential",
+   "Go early for parking"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "He>i",
+  "cat": "shop",
+  "area": "Haleʻiwa",
+  "lat": 21.58207,
+  "lng": -158.10493,
+  "review": "Local faith-themed clothing brand; the Haleʻiwa shop is the larger one.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kamaileʻunu Ridge",
+  "cat": "hike",
+  "area": "Waiʻanae",
+  "lat": 21.46,
+  "lng": -158.165,
+  "review": "Hard 3-mile out-and-back: all incline with scrambling, tall overgrowth and an unclear path, but a great summit view.",
+  "tips": [
+   "Fully exposed and hot; bring sun protection and water"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Judd Trail to Nuʻuanu Trail",
+  "cat": "hike",
+  "area": "Nuʻuanu",
+  "lat": 21.34554,
+  "lng": -157.82444,
+  "review": "Moderate 3.9-mile loop through shaded forest.",
+  "tips": [
+   "Muddy"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Puʻu Pia & Waiakeakua Falls",
+  "cat": "hike",
+  "area": "Mānoa",
+  "lat": 21.32539,
+  "lng": -157.79377,
+  "review": "Moderate 4.3-mile out-and-back through shaded forest to a summit and a waterfall.",
+  "tips": [
+   "Muddy"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Kuliʻouʻou Ridge Trail",
+  "cat": "hike",
+  "area": "Kuliʻouʻou",
+  "lat": 21.31204,
+  "lng": -157.72999,
+  "review": "Moderate-hard 4.9-mile out-and-back: constant climb with lots of stairs and great views on a clear day.",
+  "tips": [
+   "Muddy"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Pauoa Flats via Kalawahine Trail",
+  "cat": "hike",
+  "area": "Tantalus",
+  "lat": 21.33566,
+  "lng": -157.81634,
+  "review": "Moderate 3.5-mile out-and-back, mostly shaded.",
+  "tips": [
+   "Very muddy after rain"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Olomana Trail",
+  "cat": "hike",
+  "area": "Maunawili",
+  "lat": 21.36226,
+  "lng": -157.75312,
+  "review": "Hard 4.4-mile ridge hike with scrambling/rock climbing and big views. Most hikers stop after the second of three peaks; the third is steep and narrow.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Nākoa Trail",
+  "cat": "hike",
+  "area": "Kahana",
+  "lat": 21.553,
+  "lng": -157.878,
+  "review": "Moderate 4-mile loop in Kahana Valley that includes a rope-assisted river crossing on a concrete ledge.",
+  "tips": [
+   "Expect wet feet"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Wiliwilinui Ridge Trail",
+  "cat": "hike",
+  "area": "ʻĀina Haina",
+  "lat": 21.30115,
+  "lng": -157.76248,
+  "review": "Moderate-to-hard 4.5-mile out-and-back with lots of incline and stairs and great views on a clear day.",
+  "tips": [
+   "Gated community: show ID at guard house for one of ~10 parking passes",
+   "Very muddy"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Waʻahila Ridge Trail",
+  "cat": "hike",
+  "area": "St. Louis Heights",
+  "lat": 21.30591,
+  "lng": -157.79987,
+  "review": "Moderate-hard ridge trail (5.1 miles full length) with good views of Honolulu; connects to Mānoa-area trails.",
+  "tips": [
+   "Has had closures; check status first"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Likeke Falls",
+  "cat": "hike",
+  "area": "Kāneʻohe",
+  "lat": 21.36903,
+  "lng": -157.79212,
+  "review": "Short, moderate walk (~1–1.6 miles) to a forest waterfall.",
+  "tips": [],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Koko Crater Arch",
+  "cat": "hike",
+  "area": "Hawaiʻi Kai",
+  "lat": 21.28212,
+  "lng": -157.67898,
+  "review": "Short, moderate scramble from a roadside pull-off near Hālona up to a natural rock arch; continue along the ridge for more views.",
+  "tips": [
+   "No defined trail; watch footing"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Lulumahu Falls",
+  "cat": "hike",
+  "area": "Nuʻuanu",
+  "lat": 21.34906,
+  "lng": -157.79887,
+  "review": "Easy-moderate 1.7-mile out-and-back to a tall waterfall in a lush valley.",
+  "tips": [
+   "Requires a DOFAW permit (small fee); display in car and carry a copy",
+   "Go early; crowds by ~9:30 am",
+   "Muddy after rain"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Hanauma Bay Ridge to Rock Bridge",
+  "cat": "hike",
+  "area": "Hawaiʻi Kai",
+  "lat": 21.274,
+  "lng": -157.6955,
+  "review": "Easy-moderate 2.7-mile out-and-back along the ridge with great views; initial climb.",
+  "tips": [
+   "No shade"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Waimano Falls",
+  "cat": "hike",
+  "area": "Pearl City",
+  "lat": 21.411,
+  "lng": -157.945,
+  "review": "Moderate-hard 2.9-mile out-and-back to a waterfall and pool with rock jumps and rope swings.",
+  "tips": [
+   "Popular; go early"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Moanalua Valley (Kamananui) Trail",
+  "cat": "hike",
+  "area": "Moanalua",
+  "lat": 21.3693,
+  "lng": -157.8885,
+  "review": "Hard ~10-mile out-and-back: paved start, then dirt road and narrow muddy ridge with ropes, ending at the top of the Haʻikū Stairs (the legal route). Allow ~8 hours.",
+  "tips": [
+   "Bring plenty of water and food",
+   "Narrow ridge sections"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Kaʻena Point Trail",
+  "cat": "hike",
+  "area": "Waiʻanae",
+  "lat": 21.5562,
+  "lng": -158.2465,
+  "review": "Easy, flat 5-mile out-and-back along the coast to Oʻahu's northwest tip; albatross and monk seals at the end, whales in season.",
+  "tips": [
+   "No shade"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Makiki Valley: Moleka & ʻUalakaʻa Trails",
+  "cat": "hike",
+  "area": "Makiki",
+  "lat": 21.32386,
+  "lng": -157.81696,
+  "review": "Easy 2.3-mile loop in the Makiki/Tantalus trail network, mostly shaded with a good viewpoint.",
+  "tips": [
+   "Can be muddy"
+  ],
+  "geo": "nominatim"
+ },
+ {
+  "name": "Pali Puka",
+  "cat": "hike",
+  "area": "Nuʻuanu",
+  "lat": 21.3655,
+  "lng": -157.7925,
+  "review": "Very short (0.7 mi) but steep climb with rock scrambling to a hole in the ridge with dramatic windward views. The forest route with ropes is safer than the knife-edge ridge.",
+  "tips": [
+   "Not for the faint-hearted"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Puʻu O Hulu (Pink Pillboxes)",
+  "cat": "hike",
+  "area": "Māʻili",
+  "lat": 21.42,
+  "lng": -158.172,
+  "review": "Easy-moderate 1.6-mile out-and-back with a few switchbacks to pink-painted pillboxes; the best sunset hike on the west side.",
+  "tips": [
+   "Very hot and exposed; go early or at sunset",
+   "Bring a headlamp for the descent"
+  ],
+  "geo": "manual"
+ },
+ {
+  "name": "Waipuilani Falls",
+  "cat": "hike",
+  "area": "Nuʻuanu",
+  "lat": 21.36019,
+  "lng": -157.8002,
+  "review": "Easy-moderate 1.9-mile shaded forest hike to a waterfall (fuller in the wet season). Follow ribbon markers; the trail is faint.",
+  "tips": [
+   "Park at Nuʻuanu Pali Lookout (fee) and walk down the road",
+   "Download an offline map"
+  ],
+  "geo": "nominatim"
+ }
+]
