@@ -630,10 +630,16 @@ function select(key) {
   if (MOBILE.matches) document.querySelector(`#chips button[data-key="${key || ''}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
   tip.style.display = 'none';
 }
-document.getElementById('allBtn').addEventListener('click', () => select(null));
+// "Whole island" replays the launch intro (clouds, rainbow sweep, greeting) from the island framing
+function wholeIsland() {
+  if (intro) endIntro();
+  first = true; select(null); first = false;
+  if (!startIntro()) select(null);
+}
+document.getElementById('allBtn').addEventListener('click', wholeIsland);
 document.getElementById('chips').innerHTML = `<button data-key="">🏝️ Island</button>` +
   DATA.days.map(d => `<button data-key="${d.key}">${EMO[d.key] || ''} ${d.label}</button>`).join('');
-document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => select(b.dataset.key || null)));
+document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => b.dataset.key ? select(b.dataset.key) : wholeIsland()));
 addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const i = current === null ? -1 : order.indexOf(current);
