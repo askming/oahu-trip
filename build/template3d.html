@@ -459,6 +459,97 @@ function driveTo(key, k) {
   placeCar(leg, 0); car.visible = true;
 }
 
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// ---------- rainbow: pastel arc over the island; always turns to face the camera, shown in the island view
+const RB_R0 = 27, RB_R1 = 31.5;
+const rainbow = new THREE.Mesh(new THREE.RingGeometry(RB_R0, RB_R1, 160, 1, 0, Math.PI), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+  uniforms: { op: { value: 0 }, r: { value: new THREE.Vector2(RB_R0, RB_R1) } },
+  vertexShader: `#include <common>
+#include <logdepthbuf_pars_vertex>
+varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+#include <logdepthbuf_vertex>
+}`,
+  fragmentShader: `#include <common>
+#include <logdepthbuf_pars_fragment>
+uniform float op; uniform vec2 r; varying vec3 vP;
+vec3 hsv(float h){ vec3 k = clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.); return k; }
+void main(){
+  #include <logdepthbuf_fragment>
+  float t = (length(vP.xy) - r.x) / (r.y - r.x);          // 0 inner (violet) -> 1 outer (red)
+  vec3 c = mix(hsv((1.-t)*.76), vec3(1.), .28);
+  float a = smoothstep(0.,.18,t) * smoothstep(1.,.82,t) * smoothstep(0.,9.,vP.y);
+  gl_FragColor = vec4(c, a * op);
+}`
+}));
+rainbow.position.set(3, 0, -4); rainbow.renderOrder = 2;
+scene.add(rainbow);
+
+// ---------- launch intro: descend from high sky through a cloud deck to the island view (once; tap/scroll skips)
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cloudTex = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+  for (let i = 0; i < 14; i++) {
+    const x = 128 + (hash(i, 1) - .5) * 70, y = 130 + (hash(i, 2) - .5) * 50, rr = 30 + hash(i, 3) * 55; // stays inside the 256px canvas
+    const gr = g.createRadialGradient(x, y, 0, x, y, rr);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.6, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill();
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+let intro = null;
+function startIntro() {
+  if (REDUCED) return false;
+  const T = controls.target.clone(), sEnd = new THREE.Spherical().setFromVector3(camera.position.clone().sub(T));
+  const sStart = new THREE.Spherical(sEnd.radius + 320, 0.04, sEnd.theta + 1.1);
+  const at = k => {
+    const e1 = 1 - Math.pow(1 - k, 3), e2 = ease(k);
+    const sp = new THREE.Spherical(THREE.MathUtils.lerp(sStart.radius, sEnd.radius, e1),
+      THREE.MathUtils.lerp(sStart.phi, sEnd.phi, e2), THREE.MathUtils.lerp(sStart.theta, sEnd.theta, e1));
+    return T.clone().add(new THREE.Vector3().setFromSpherical(sp));
+  };
+  // cloud deck straddles the camera path between ~15% and ~50% of the descent, plus a wide sea of cloud below the start
+  const clouds = new THREE.Group(), y0 = at(0.5).y + 15, y1 = at(0.15).y;
+  for (let i = 0; i < 90; i++) {
+    const near = i < 40, k = 0.15 + hash(i, 7) * 0.35, p = at(k);
+    const a = hash(i, 8) * Math.PI * 2, d = near ? 6 + hash(i, 9) * 40 : 30 + hash(i, 9) * 170;
+    const m = new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false, opacity: 0,
+      color: new THREE.Color().setHSL(0.58, 0.35, 0.9 + hash(i, 10) * 0.1) });
+    const sp = new THREE.Sprite(m), size = near ? 30 + hash(i, 11) * 40 : 60 + hash(i, 11) * 90;
+    sp.scale.set(size, size * 0.6, 1);
+    sp.position.set(p.x + Math.cos(a) * d, THREE.MathUtils.lerp(y0, y1, hash(i, 12)), p.z + Math.sin(a) * d);
+    sp.userData.base = 0.6 + hash(i, 13) * 0.4; sp.userData.size = size;
+    clouds.add(sp);
+  }
+  scene.add(clouds);
+  intro = { at, T, clouds, el: 0, last: null, dur: 5600 };
+  controls.enabled = false; intro.maxD = controls.maxDistance; controls.maxDistance = Infinity;
+  labelRenderer.domElement.style.opacity = 0;
+  camera.position.copy(at(0)); camera.lookAt(T);
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, endIntro, { capture: true, passive: true }));
+  return true;
+}
+function endIntro() {
+  if (!intro) return;
+  camera.position.copy(intro.at(1)); controls.target.copy(intro.T);
+  scene.remove(intro.clouds); intro.clouds.children.forEach(c => c.material.dispose());
+  controls.maxDistance = intro.maxD; intro = null; controls.enabled = true;
+  labelRenderer.domElement.style.transition = 'opacity .8s'; labelRenderer.domElement.style.opacity = 1;
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, endIntro, { capture: true }));
+}
+function stepIntro(now) {
+  // clock starts on the first rendered frame; per-frame step is capped so shader-compile hitches don't skip the descent
+  intro.el += intro.last == null ? 0 : Math.min(50, now - intro.last); intro.last = now;
+  const k = Math.min(1, intro.el / intro.dur);
+  camera.position.copy(intro.at(k)); controls.target.copy(intro.T);
+  const fade = 1 - THREE.MathUtils.smoothstep(k, 0.55, 0.85);
+  intro.clouds.children.forEach(c => {
+    const d = c.position.distanceTo(camera.position);
+    c.material.opacity = c.userData.base * fade * THREE.MathUtils.smoothstep(d, c.userData.size * 0.15, c.userData.size * 0.6);
+  });
+  if (k >= 1) endIntro();
+}
+
 // ---------- camera framing
 const fly = { from: null, to: null, t0: 0, dur: 1300 };
 const SIDE = () => innerWidth > 760 ? 1 : 0;
@@ -519,6 +610,7 @@ addEventListener('keydown', e => {
 setSheet('peek');
 const [h, hk] = location.hash.slice(1).split('/');
 select(order.includes(h) ? h : null); first = false;
+const introOn = !order.includes(h) && !/[?&]nointro/.test(location.search) && startIntro();
 if (order.includes(h) && hk != null) setTimeout(() => driveTo(h, +hk), 300);
 
 addEventListener('resize', () => {
@@ -547,7 +639,6 @@ function stepNav() {
 }
 
 // ---------- render loop (no ambient animation: only camera moves and the car when asked)
-const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 renderer.setAnimationLoop(() => {
   const now = performance.now();
   if (drive.curve) {
@@ -560,11 +651,16 @@ renderer.setAnimationLoop(() => {
     camera.position.lerpVectors(fly.from.p, fly.to.p, e); controls.target.lerpVectors(fly.from.t, fly.to.t, e);
     if (k >= 1) fly.to = null;
   }
+  if (intro) stepIntro(now);
   stepNav();
   controls.update();
+  // rainbow faces the camera; visible in the island view (fades in at the end of the intro)
+  rainbow.rotation.y = Math.atan2(camera.position.x - rainbow.position.x, camera.position.z - rainbow.position.z);
+  const rbGoal = current === null && !intro ? 0.6 : 0;
+  rainbow.material.uniforms.op.value += (rbGoal - rainbow.material.uniforms.op.value) * 0.04;
   renderer.render(scene, camera); labelRenderer.render(scene, camera);
 });
-window.__debug = { driveTo, select };
+window.__debug = { driveTo, select, endIntro, get intro() { return intro; }, camera, controls };
 </script>
 </body>
 </html>
