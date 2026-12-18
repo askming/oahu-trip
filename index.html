@@ -60,8 +60,11 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 #places button.on { border-color: var(--c, var(--ink-soft)); background: #fffaf0; }
 #places button:not(.on) { opacity: .55; }
 #places button i { font-style: normal; color: var(--ink-soft); font-size: 11px; margin-left: 2px; }
-.poi { width: 26px; height: 26px; border-radius: 50%; background: #fffaf0; border: 2.5px solid var(--c); box-shadow: 0 2px 6px #3b2a1a3a; font-size: 14px; line-height: 1;
-       display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; transition: transform .15s, opacity .2s; }
+.poi { position: relative; width: 26px; height: 34px; pointer-events: none; transform-origin: 50% 100%; transition: transform .15s, opacity .2s; }
+.poi span { position: absolute; top: 0; left: 0; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: #fffaf0; border: 2.5px solid var(--c);
+       box-shadow: 0 2px 5px #3b2a1a3a; font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; z-index: 1; }
+.poi::after { content: ""; position: absolute; left: 50%; top: 23px; transform: translateX(-50%); border: 5px solid transparent; border-top: 9px solid var(--c); border-bottom: 0; }
+.poi::before { content: ""; position: absolute; left: 50%; bottom: -2px; width: 10px; height: 4px; transform: translateX(-50%); border-radius: 50%; background: #1d2a1a66; filter: blur(.5px); }
 .poi:hover, .poi.sel { transform: scale(1.3); }
 .poi.hid { visibility: hidden; }
 body:not([data-day=""]) .poi { opacity: .5; }
@@ -132,7 +135,6 @@ body:not([data-day=""]) .poi.sel { opacity: 1; }
   #tip { display: none !important; }
   #places { left: 8px; right: 8px; width: auto; margin: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: none; top: calc(8px + env(safe-area-inset-top)); bottom: auto; padding: 5px 6px; border-radius: 14px; }
   #places .lbl { display: none; }
-  .poi { width: 26px; height: 26px; font-size: 14px; }
 
 }
 </style>
@@ -508,8 +510,9 @@ let poiSel = null, poiDirty = true;
 POIS.forEach(p => {
   const c = CATS[p.cat]; if (!c) return;
   const [x, z] = toXZ(p.lat, p.lng), y = Math.max(groundY(x, z), 0.02);
-  p.lab = withTip(label(c.e, 'poi', x, y + 0.45, z), `<b>${esc(p.name)}</b><br>${c.n}${p.area ? ' · ' + esc(p.area) : ''}<br><i>click for the review</i>`);
+  p.lab = withTip(label(`<span>${c.e}</span>`, 'poi', x, y, z), `<b>${esc(p.name)}</b><br>${c.n}${p.area ? ' · ' + esc(p.area) : ''}<br><i>click for the review</i>`);
   p.lab.element.style.setProperty('--c', c.c);
+  p.lab.center.set(0.5, 1);  // pin tip sits on the spot
   p.lab.element.addEventListener('click', e => { e.stopPropagation(); showPoi(p); });
   scene.add(p.lab);
 });
