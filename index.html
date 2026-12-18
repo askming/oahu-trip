@@ -60,12 +60,13 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 #places button.on { border-color: var(--c, var(--ink-soft)); background: #fffaf0; }
 #places button:not(.on) { opacity: .55; }
 #places button i { font-style: normal; color: var(--ink-soft); font-size: 11px; margin-left: 2px; }
-.poi { position: relative; width: 26px; height: 34px; pointer-events: none; transform-origin: 50% 100%; transition: transform .15s, opacity .2s; }
+.poi { position: relative; width: 26px; height: 34px; pointer-events: none; transition: opacity .2s; }
 .poi span { position: absolute; top: 0; left: 0; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: #fffaf0; border: 2.5px solid var(--c);
-       box-shadow: 0 2px 5px #3b2a1a3a; font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; z-index: 1; }
+       box-shadow: 0 2px 5px #3b2a1a3a; font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; z-index: 1;
+       transform-origin: 50% 130%; transition: transform .15s; }
 .poi::after { content: ""; position: absolute; left: 50%; top: 23px; transform: translateX(-50%); border: 5px solid transparent; border-top: 9px solid var(--c); border-bottom: 0; }
 .poi::before { content: ""; position: absolute; left: 50%; bottom: -2px; width: 10px; height: 4px; transform: translateX(-50%); border-radius: 50%; background: #1d2a1a66; filter: blur(.5px); }
-.poi:hover, .poi.sel { transform: scale(1.3); }
+.poi:hover span, .poi.sel span { transform: scale(1.3); }
 .poi.hid { visibility: hidden; }
 body:not([data-day=""]) .poi { opacity: .5; }
 body:not([data-day=""]) .poi.sel { opacity: 1; }
