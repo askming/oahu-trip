@@ -73,6 +73,15 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 #nav button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fffdf7cc; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 #nav button:hover { background: var(--hi-soft); border-color: var(--hi); }
 #sheetHandle, #chips { display: none; }
+#welcome { position: fixed; top: 118px; left: calc(50% + 175px); transform: translate(-50%, 8px); z-index: 4; pointer-events: none; text-align: center;
+           color: #fffdf6; text-shadow: 0 2px 10px rgba(30, 70, 110, .45), 0 0 2px rgba(30, 70, 110, .35); opacity: 0; transition: opacity 1.4s ease, transform 1.4s ease; }
+#welcome.show { opacity: 1; transform: translate(-50%, 0); }
+#welcome .a { display: block; font: italic 700 54px/1.05 "Hoefler Text", "Georgia", serif; letter-spacing: .5px; }
+#welcome .w { display: block; font: italic 500 26px/1.3 "Hoefler Text", "Georgia", serif; }
+@media (max-width: 760px) {
+  #welcome { top: calc(56px + env(safe-area-inset-top)); left: 50%; width: 92vw; }
+  #welcome .a { font-size: 42px; } #welcome .w { font-size: 21px; }
+}
 @media (max-width: 760px) {
   html, body { height: 100dvh; overscroll-behavior: none; }
   header, .howto, #allBtn { display: none; }
@@ -107,6 +116,7 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 </head>
 <body>
 <div id="scene"></div>
+<div id="welcome" aria-live="polite"><span class="a">Aloha!</span><span class="w">Welcome to Oʻahu!</span></div>
 <header><h1>Our Oʻahu trip</h1><span class="sub">drag to move · Shift-drag or right-drag to rotate · scroll to zoom · ← / → days</span></header>
 <aside id="sidebar">
   <button id="sheetHandle" aria-label="Expand or collapse"><span></span></button>
@@ -460,11 +470,12 @@ function driveTo(key, k) {
 }
 
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-// ---------- rainbow: pastel arc over the island; always turns to face the camera, shown in the island view
-const RB_R0 = 27, RB_R1 = 31.5;
-const rainbow = new THREE.Mesh(new THREE.RingGeometry(RB_R0, RB_R1, 160, 1, 0, Math.PI), new THREE.ShaderMaterial({
+// ---------- rainbow: thin primary bow (red outside), faint reversed secondary, brighter sky inside the bow.
+// Turns to face the camera; shown in the island view; on launch it sweeps in from left to right.
+const RB_IN = 29, RB_OUT = 31.2, RB2_IN = 37.2, RB2_OUT = 40;
+const rainbow = new THREE.Mesh(new THREE.RingGeometry(22, 41, 220, 12, 0, Math.PI), new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
-  uniforms: { op: { value: 0 }, r: { value: new THREE.Vector2(RB_R0, RB_R1) } },
+  uniforms: { op: { value: 0 }, sweep: { value: 1.15 }, b1: { value: new THREE.Vector2(RB_IN, RB_OUT) }, b2: { value: new THREE.Vector2(RB2_IN, RB2_OUT) } },
   vertexShader: `#include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
@@ -472,18 +483,35 @@ varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * mo
 }`,
   fragmentShader: `#include <common>
 #include <logdepthbuf_pars_fragment>
-uniform float op; uniform vec2 r; varying vec3 vP;
-vec3 hsv(float h){ vec3 k = clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.); return k; }
+uniform float op, sweep; uniform vec2 b1, b2; varying vec3 vP;
+float g(float t, float m, float s){ float d = (t - m) / s; return exp(-d * d); }
+// t: 0 = inner (violet) .. 1 = outer (red); weighted spectral blend, returns rgb + envelope in a
+vec4 bow(float t){
+  float w1 = g(t,.06,.10), w2 = g(t,.24,.11), w3 = g(t,.43,.11), w4 = g(t,.60,.09), w5 = g(t,.75,.09), w6 = g(t,.91,.11);
+  vec3 c = vec3(.58,.36,.86)*w1 + vec3(.33,.52,1.)*w2 + vec3(.38,.86,.50)*w3 + vec3(1.,.93,.45)*w4 + vec3(1.,.66,.33)*w5 + vec3(1.,.38,.32)*w6;
+  float ws = w1 + w2 + w3 + w4 + w5 + w6;
+  return vec4(c / max(ws, 1e-3), smoothstep(-.08, .14, t) * smoothstep(1.08, .84, t));
+}
 void main(){
   #include <logdepthbuf_fragment>
-  float t = (length(vP.xy) - r.x) / (r.y - r.x);          // 0 inner (violet) -> 1 outer (red)
-  vec3 c = mix(hsv((1.-t)*.76), vec3(1.), .28);
-  float a = smoothstep(0.,.18,t) * smoothstep(1.,.82,t) * smoothstep(0.,9.,vP.y);
-  gl_FragColor = vec4(c, a * op);
+  float r = length(vP.xy), ang = atan(vP.y, vP.x);               // ang: PI at left foot .. 0 at right foot
+  float f = 1. - ang / PI;                                         // 0 left .. 1 right
+  float along = .72 + .28 * sin(ang * 2.3 + 1.1);                  // real bows are patchy, not uniform
+  float base = smoothstep(.5, 8., vP.y);                           // feet dissolve into the sea haze
+  vec4 p = bow((r - b1.x) / (b1.y - b1.x));
+  vec4 q = bow(1. - (r - b2.x) / (b2.y - b2.x));                   // secondary: colours reversed
+  float glow = .16 * exp(-max(0., b1.x - r) / 3.) * step(r, b1.x + .4);   // brighter sky just inside the primary
+  float ap = .62 * p.a * along, aq = .2 * q.a * along, ag = glow * along;
+  float a = ap + aq + ag;
+  vec3 col = (p.rgb * ap + q.rgb * aq + vec3(1., .99, .95) * ag) / max(a, 1e-3);
+  float reveal = 1. - smoothstep(sweep - .1, sweep, f);
+  gl_FragColor = vec4(col, min(a, .9) * base * reveal * op);
 }`
 }));
 rainbow.position.set(3, 0, -4); rainbow.renderOrder = 2;
 scene.add(rainbow);
+const rbSweep = { t0: null, dur: 2600 };
+const welcomeEl = document.getElementById('welcome');
 
 // ---------- launch intro: descend from high sky through a cloud deck to the island view (once; tap/scroll skips)
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -523,6 +551,7 @@ function startIntro() {
   }
   scene.add(clouds);
   intro = { at, T, clouds, el: 0, last: null, dur: 5600 };
+  rainbow.material.uniforms.sweep.value = 0;
   controls.enabled = false; intro.maxD = controls.maxDistance; controls.maxDistance = Infinity;
   labelRenderer.domElement.style.opacity = 0;
   camera.position.copy(at(0)); camera.lookAt(T);
@@ -533,6 +562,8 @@ function endIntro() {
   if (!intro) return;
   camera.position.copy(intro.at(1)); controls.target.copy(intro.T);
   scene.remove(intro.clouds); intro.clouds.children.forEach(c => c.material.dispose());
+  if (rbSweep.t0 == null) rbSweep.t0 = performance.now();
+  welcomeEl.classList.add('show'); setTimeout(() => welcomeEl.classList.remove('show'), 3800);
   controls.maxDistance = intro.maxD; intro = null; controls.enabled = true;
   labelRenderer.domElement.style.transition = 'opacity .8s'; labelRenderer.domElement.style.opacity = 1;
   ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, endIntro, { capture: true }));
@@ -543,6 +574,8 @@ function stepIntro(now) {
   const k = Math.min(1, intro.el / intro.dur);
   camera.position.copy(intro.at(k)); controls.target.copy(intro.T);
   const fade = 1 - THREE.MathUtils.smoothstep(k, 0.55, 0.85);
+  if (k > 0.5) welcomeEl.classList.add('show');
+  if (k > 0.7 && rbSweep.t0 == null) rbSweep.t0 = now;
   intro.clouds.children.forEach(c => {
     const d = c.position.distanceTo(camera.position);
     c.material.opacity = c.userData.base * fade * THREE.MathUtils.smoothstep(d, c.userData.size * 0.15, c.userData.size * 0.6);
@@ -656,11 +689,16 @@ renderer.setAnimationLoop(() => {
   controls.update();
   // rainbow faces the camera; visible in the island view (fades in at the end of the intro)
   rainbow.rotation.y = Math.atan2(camera.position.x - rainbow.position.x, camera.position.z - rainbow.position.z);
-  const rbGoal = current === null && !intro ? 0.6 : 0;
+  if (rbSweep.t0 != null) {
+    const k = Math.min(1, (now - rbSweep.t0) / rbSweep.dur);
+    rainbow.material.uniforms.sweep.value = 1.15 * (1 - Math.pow(1 - k, 2));
+    if (k >= 1) rbSweep.t0 = null;
+  }
+  const rbGoal = current === null && (!intro || rainbow.material.uniforms.sweep.value > 0) ? 1 : 0;
   rainbow.material.uniforms.op.value += (rbGoal - rainbow.material.uniforms.op.value) * 0.04;
   renderer.render(scene, camera); labelRenderer.render(scene, camera);
 });
-window.__debug = { driveTo, select, endIntro, get intro() { return intro; }, camera, controls };
+window.__debug = { driveTo, select, endIntro, rainbow, rbSweep, get intro() { return intro; }, camera, controls };
 </script>
 </body>
 </html>
