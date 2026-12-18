@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#8cc3ea">
 <title>Oʻahu Itinerary — 3D</title>
 <style>
 :root {
@@ -71,7 +72,34 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
        border: 1px solid #ffffff66; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 20px #4a3b2a22; }
 #nav button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fffdf7cc; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 #nav button:hover { background: var(--hi-soft); border-color: var(--hi); }
-@media (max-width: 760px) { #sidebar { top: auto; height: 42%; width: auto; right: 14px; } header { display: none; } }
+#sheetHandle, #chips { display: none; }
+@media (max-width: 760px) {
+  html, body { height: 100dvh; overscroll-behavior: none; }
+  header, .howto, #allBtn { display: none; }
+  #sidebar { top: auto; left: 8px; right: 8px; width: auto; bottom: calc(8px + env(safe-area-inset-bottom));
+             height: var(--sheet-h, 104px); padding: 0 10px 10px; border-radius: 20px; overscroll-behavior: contain;
+             transition: height .25s ease; -webkit-overflow-scrolling: touch; }
+  #sheetHandle { display: flex; justify-content: center; align-items: center; width: 100%; height: 26px; border: 0; background: none; cursor: pointer;
+                 position: sticky; top: 0; z-index: 2; }
+  #sheetHandle span { width: 44px; height: 5px; border-radius: 3px; background: #a8977a88; }
+  #chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; position: sticky; top: 26px; z-index: 2; }
+  #chips::-webkit-scrollbar { display: none; }
+  #chips button { flex: 0 0 auto; min-height: 40px; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: #fffdf7cc;
+                  font: 600 14px/1 "Avenir Next", -apple-system, sans-serif; color: var(--ink); white-space: nowrap; }
+  #chips button.active { border-color: var(--hi); color: var(--hi); background: var(--hi-soft); }
+  body.sheet-peek #days, body.sheet-peek .note { display: none; }
+  .day { display: none; } .day.active { display: block; }
+  body[data-day=""] .day { display: block; }
+  .day li { padding: 7px 4px; font-size: 14px; }
+  .day li.leg { padding: 0 0 0 14px; }
+  #info { top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px; width: auto; max-height: 38dvh; padding: 12px 14px; }
+  #nav { flex-direction: column; right: 8px; bottom: calc(var(--sheet-h, 104px) + 16px + env(safe-area-inset-bottom)); padding: 4px; gap: 4px; transition: bottom .25s ease; }
+  #nav button { width: 34px; height: 34px; font-size: 16px; border-radius: 9px; }
+  #nav { opacity: .92; }
+  .pin { width: 30px; height: 30px; font-size: 13px; }
+  .region { font-size: 12px; }
+  #tip { display: none !important; }
+}
 </style>
 <script type="importmap">{ "imports": {
   "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -81,6 +109,8 @@ header .sub { color: var(--ink-soft); font-size: 12px; }
 <div id="scene"></div>
 <header><h1>Our Oʻahu trip</h1><span class="sub">drag to move · Shift-drag or right-drag to rotate · scroll to zoom · ← / → days</span></header>
 <aside id="sidebar">
+  <button id="sheetHandle" aria-label="Expand or collapse"><span></span></button>
+  <div id="chips"></div>
   <span class="btn" id="allBtn">🏝️ Whole island</span>
   <p class="howto">Pick a day, then click a stop (here or on the map) to drive there.</p>
   <div id="days"></div>
@@ -131,7 +161,8 @@ function groundY(x, z) {
 // ---------- renderer
 const host = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, logarithmicDepthBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const MOBILE = matchMedia('(max-width: 760px)');
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE.matches ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
@@ -142,18 +173,19 @@ host.appendChild(labelRenderer.domElement);
 
 const HAZE = new THREE.Color('#d9ebef');
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(HAZE, 110, 240);
+const HAZE_NEAR = matchMedia('(max-width: 760px)').matches ? 240 : 110, HAZE_FAR = HAZE_NEAR + 160;
+scene.fog = new THREE.Fog(HAZE, HAZE_NEAR, HAZE_FAR);
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.5, 900);
 const controls = new MapControls(camera, renderer.domElement);
 controls.screenSpacePanning = false; controls.zoomToCursor = true;
-controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 4; controls.maxDistance = 170;
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 4; controls.maxDistance = MOBILE.matches ? 420 : 170;
 
 // warm late-afternoon sun, cool sky fill
 scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x8a7a55, 1.0));
 const sun = new THREE.DirectionalLight(0xffe2b0, 2.1);
 sun.position.set(-55, 60, 35); sun.castShadow = true;
 Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 45, bottom: -45, near: 1, far: 220 });
-sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+sun.shadow.mapSize.set(MOBILE.matches ? 2048 : 4096, MOBILE.matches ? 2048 : 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 scene.add(sun);
 
 // soft 4-tone cel ramp
@@ -228,7 +260,7 @@ scene.add(terrain);
 const depthTex = new THREE.DataTexture(Uint8Array.from(raw, e => Math.max(0, Math.min(255, Math.round((e + 60) / 120 * 255)))), GW, GH, THREE.RedFormat);
 depthTex.minFilter = depthTex.magFilter = THREE.LinearFilter; depthTex.needsUpdate = true;
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(700, 700, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-  uniforms: { depth: { value: depthTex }, size: { value: new THREE.Vector2(WKM, HKM) }, haze: { value: HAZE } },
+  uniforms: { depth: { value: depthTex }, size: { value: new THREE.Vector2(WKM, HKM) }, haze: { value: HAZE }, hz: { value: new THREE.Vector2(HAZE_NEAR - 20, HAZE_FAR) } },
   vertexShader: `#include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
@@ -237,7 +269,7 @@ varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.x
   fragmentShader: `
     #include <common>
     #include <logdepthbuf_pars_fragment>
-    uniform sampler2D depth; uniform vec2 size; uniform vec3 haze; varying vec3 vW;
+    uniform sampler2D depth; uniform vec2 size; uniform vec3 haze; uniform vec2 hz; varying vec3 vW;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
     void main(){
@@ -254,7 +286,7 @@ varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.x
       c *= .95 + strokes*.1;
       float foam = smoothstep(-5., -1.2, e) * (.65 + .35*mix(.6, n(vW.xz*1.5), detail));
       c = mix(c, vec3(.98,.98,.94), foam*.85);
-      c = mix(c, haze, smoothstep(90., 240., dcam));
+      c = mix(c, haze, smoothstep(hz.x, hz.y, dcam));
       gl_FragColor = vec4(c, 1.);
     }`,
 }));
@@ -419,6 +451,7 @@ function showInfo(d, k) {
 }
 function driveTo(key, k) {
   const o = days[key]; const leg = o.legs[k]; if (!leg) return;
+  if (MOBILE.matches) setSheet('peek');
   showInfo(o.d, k);
   const minutes = o.d.route.legs[k] || 5;
   drive.curve = leg; drive.t0 = performance.now(); drive.dur = Math.min(6000, Math.max(1600, 1200 + minutes * 70));
@@ -432,18 +465,32 @@ const SIDE = () => innerWidth > 760 ? 1 : 0;
 function frame(box, instant) {
   const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
   const r = Math.max(s.x, s.z, 8);
-  const dist = r * 1.15 + 6;
+  const dist = (r * 1.15 + 6) * Math.max(1, 1.15 / camera.aspect);
   c.x -= SIDE() * r * 0.18;
   const camPos = c.clone().add(new THREE.Vector3(-dist * 0.12, dist * 0.74, dist * 0.78));
   if (instant) { controls.target.copy(c); camera.position.copy(camPos); controls.update(); return; }
   fly.from = { p: camera.position.clone(), t: controls.target.clone() }; fly.to = { p: camPos, t: c }; fly.t0 = performance.now();
 }
+// mobile bottom sheet: 'peek' (chips) or 'half' (stop list); camera view shifts up so content sits above it
+let sheet = 'peek';
+function setSheet(state) {
+  sheet = state;
+  document.body.classList.toggle('sheet-peek', state === 'peek');
+  const hpx = MOBILE.matches ? (state === 'half' ? Math.round(innerHeight * 0.46) : 104) : 0;
+  document.documentElement.style.setProperty('--sheet-h', hpx + 'px');
+  if (hpx) camera.setViewOffset(innerWidth, innerHeight, 0, Math.round(hpx * 0.5), innerWidth, innerHeight);
+  else camera.clearViewOffset();
+}
+document.getElementById('sheetHandle').addEventListener('click', () => setSheet(sheet === 'peek' ? 'half' : 'peek'));
 const islandBox = new THREE.Box3(new THREE.Vector3(-36, 0, -27), new THREE.Vector3(42, 1, 27));
 
 const order = DATA.days.map(d => d.key);
 let current = null, first = true;
 function select(key) {
   current = key;
+  document.body.dataset.day = key || '';
+  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('active', (b.dataset.key || null) === key));
+  if (MOBILE.matches) setSheet(key ? 'half' : 'peek');
   document.getElementById('allBtn').classList.toggle('active', key === null);
   Object.values(days).forEach(o => {
     const on = o.d.key === key;
@@ -455,16 +502,21 @@ function select(key) {
   infoEl.style.display = 'none';
   if (key) parkAtStart(key); else { car.visible = false; drive.curve = null; }
   frame(key === null ? islandBox : days[key].box, first);
-  if (key) document.getElementById('card-' + key).scrollIntoView({ block: 'nearest', behavior: first ? 'auto' : 'smooth' });
+  if (key && !MOBILE.matches) document.getElementById('card-' + key).scrollIntoView({ block: 'nearest', behavior: first ? 'auto' : 'smooth' });
+  if (MOBILE.matches) document.querySelector(`#chips button[data-key="${key || ''}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
   tip.style.display = 'none';
 }
 document.getElementById('allBtn').addEventListener('click', () => select(null));
+document.getElementById('chips').innerHTML = `<button data-key="">🏝️ Island</button>` +
+  DATA.days.map(d => `<button data-key="${d.key}">${EMO[d.key] || ''} ${d.label}</button>`).join('');
+document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => select(b.dataset.key || null)));
 addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const i = current === null ? -1 : order.indexOf(current);
   const j = e.key === 'ArrowRight' ? Math.min(i + 1, order.length - 1) : Math.max(i - 1, -1);
   select(j < 0 ? null : order[j]);
 });
+setSheet('peek');
 const [h, hk] = location.hash.slice(1).split('/');
 select(order.includes(h) ? h : null); first = false;
 if (order.includes(h) && hk != null) setTimeout(() => driveTo(h, +hk), 300);
@@ -472,6 +524,7 @@ if (order.includes(h) && hk != null) setTimeout(() => driveTo(h, +hk), 300);
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
+  setSheet(MOBILE.matches ? sheet : 'peek');
 });
 
 // ---------- rotate / tilt buttons (orbit the camera around the current target)
