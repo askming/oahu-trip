@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oʻahu Itinerary — 3D</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #4a3b2a; --ink-soft: #8a7660; --paper: #fbf5e6a6; --line: #eadfc6;
+  --hi: #e2553f; --hi-soft: #fbe4d8; --gold: #e9a92b; --home: #4f7fa8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 14px/1.45 "Avenir Next", "Nunito", -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+       background: linear-gradient(180deg, #5d9fd8 0%, #8cc3ea 30%, #cfe7f2 62%, #fbefd6 100%); }
+#scene { position: fixed; inset: 0; }
+#scene canvas { display: block; }
+header { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5; background: var(--paper); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 14px;
+         padding: 8px 20px; box-shadow: 0 6px 20px #4a3b2a22; display: flex; gap: 12px; align-items: baseline; white-space: nowrap; border: 1px solid var(--line); }
+header h1 { font: italic 600 19px/1.2 "Hoefler Text", "Georgia", serif; }
+header .sub { color: var(--ink-soft); font-size: 12px; }
+#sidebar { position: fixed; top: 14px; left: 14px; bottom: 14px; width: 335px; z-index: 6; overflow-y: auto; background: var(--paper);
+           border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px #4a3b2a26; border: 1px solid #ffffff66; backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); }
+#sidebar::-webkit-scrollbar { width: 6px; } #sidebar::-webkit-scrollbar-thumb { background: #e0d2b4; border-radius: 3px; }
+.btn { display: inline-block; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 14px; margin: 2px 6px 10px 0; cursor: pointer; font-weight: 600; font-size: 13px; background: #fffdf7; }
+.btn.active { border-color: var(--hi); color: var(--hi); background: var(--hi-soft); }
+.day { border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; background: #fffdf799; }
+.day:hover { border-color: #d9c69d; }
+.day.active { border-color: var(--hi); background: #fffaf2cc; cursor: default; }
+.day .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.day .label { font: 600 15px/1.3 "Hoefler Text", "Georgia", serif; }
+.day .emoji { margin-right: 5px; }
+.day .drive { color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+.day .area { color: var(--ink-soft); font-size: 13px; }
+.day ol { list-style: none; margin-top: 8px; display: none; }
+.day.active ol { display: block; }
+.day li { display: grid; grid-template-columns: 24px 42px 1fr; gap: 6px; align-items: start; padding: 3px 4px; font-size: 13px; border-radius: 8px; }
+.day li.stop { cursor: pointer; }
+.day li.stop:hover { background: var(--hi-soft); }
+.day li.here { background: var(--hi-soft); }
+.day li .n { width: 22px; height: 22px; border-radius: 50%; background: var(--hi); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.day li .n.gold { background: var(--gold); }
+.day li .n.h { background: var(--home); }
+.day li .t { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.day li .tag { color: var(--ink-soft); font-size: 11px; margin-left: 4px; }
+.day li .fixed { font-weight: 700; }
+.day li.leg { grid-template-columns: 24px 1fr; color: var(--ink-soft); font-size: 11px; padding: 0 0 0 14px; }
+.day li.leg span:first-child { border-left: 2px dotted #d6c4a0; height: 14px; }
+.howto { font-size: 12px; color: var(--ink-soft); margin: 0 2px 8px; }
+.note { color: var(--ink-soft); font-size: 11px; margin-top: 8px; line-height: 1.5; }
+/* 3D labels */
+.pin { width: 26px; height: 26px; border-radius: 50%; background: var(--hi); color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;
+       border: 2.5px solid #fffaf0; box-shadow: 0 3px 8px #3b2a1a44; pointer-events: auto; cursor: pointer; }
+.pin.star { background: var(--gold); }
+.bubble { background: #fffaf0; border: 1px solid var(--line); border-radius: 10px; padding: 3px 9px; font-size: 13px; font-weight: 600; box-shadow: 0 3px 8px #3b2a1a2a; pointer-events: auto; white-space: nowrap; }
+.region { color: #fffaf0; font: italic 600 14px/1 "Hoefler Text", "Georgia", serif; letter-spacing: .4px; text-shadow: 0 1px 4px #2f4a2acc, 0 0 2px #2f4a2a; white-space: nowrap; pointer-events: none; }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: #fffaf0; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 12px; box-shadow: 0 6px 18px #3b2a1a33; display: none; max-width: 260px; }
+#info { position: fixed; right: 16px; top: 70px; width: 320px; z-index: 7; background: var(--paper); border: 1px solid #ffffff66; border-radius: 16px; padding: 14px 16px;
+        box-shadow: 0 10px 30px #4a3b2a26; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; }
+#info h2 { font: 600 17px/1.25 "Hoefler Text", Georgia, serif; margin: 0 22px 2px 0; }
+#info .meta { color: var(--ink-soft); font-size: 12px; margin-bottom: 8px; }
+#info p { font-size: 13px; margin-bottom: 8px; }
+#info ul { margin: 0 0 8px 18px; font-size: 13px; }
+#info li { margin-bottom: 3px; }
+#info .near { font-weight: 700; font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .5px; margin: 4px 0 4px; }
+#info { max-height: calc(100vh - 100px); overflow-y: auto; }
+#info a { color: var(--hi); font-size: 13px; font-weight: 600; text-decoration: none; }
+#infoClose { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 20px; color: var(--ink-soft); cursor: pointer; }
+#nav { position: fixed; right: 16px; bottom: 16px; z-index: 7; display: flex; gap: 6px; background: var(--paper); padding: 6px; border-radius: 14px;
+       border: 1px solid #ffffff66; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 20px #4a3b2a22; }
+#nav button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fffdf7cc; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+#nav button:hover { background: var(--hi-soft); border-color: var(--hi); }
+@media (max-width: 760px) { #sidebar { top: auto; height: 42%; width: auto; right: 14px; } header { display: none; } }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="scene"></div>
+<header><h1>Our Oʻahu trip</h1><span class="sub">drag to move · Shift-drag or right-drag to rotate · scroll to zoom · ← / → days</span></header>
+<aside id="sidebar">
+  <span class="btn" id="allBtn">🏝️ Whole island</span>
+  <p class="howto">Pick a day, then click a stop (here or on the map) to drive there.</p>
+  <div id="days"></div>
+  <p class="note">⭐ = fixed reservation. Drive times are OpenStreetMap estimates without traffic. Pins are approximate; Han no Daidokoro and Mikiya locations are approximate. Height exaggerated ×3.5. · <a href="flat.html" style="color:var(--hi)">Flat map view</a></p>
+</aside>
+<div id="tip"></div>
+<div id="nav">
+  <button data-a="left" title="Rotate left">↺</button><button data-a="right" title="Rotate right">↻</button>
+  <button data-a="up" title="Tilt up (more top-down)">▲</button><button data-a="down" title="Tilt down (more side-on)">▼</button>
+  <button data-a="reset" title="Reset view">⌂</button>
+</div>
+<div id="info"><button id="infoClose" aria-label="Close">×</button><div id="infoBody"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { MapControls } from 'three/addons/controls/MapControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const DATA = __DATA__;
+const DEM = __DEM__;
+const EXAG = 3.5;
+const LONC = (DEM.lon0 + DEM.lon1) / 2, LATC = (DEM.lat0 + DEM.lat1) / 2;
+const KX = 111.32 * Math.cos(LATC * Math.PI / 180), KZ = 110.57;
+const toXZ = (lat, lng) => [(lng - LONC) * KX, -(lat - LATC) * KZ];
+const WKM = (DEM.lon1 - DEM.lon0) * KX, HKM = (DEM.lat1 - DEM.lat0) * KZ;
+const GW = DEM.W, GH = DEM.H;
+
+// ---------- noise (deterministic value noise for painterly mottling)
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x, y) => {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return (hash(xi, yi) * (1 - u) + hash(xi + 1, yi) * u) * (1 - v) + (hash(xi, yi + 1) * (1 - u) + hash(xi + 1, yi + 1) * u) * v;
+};
+const fbm = (x, y) => vnoise(x, y) * 0.55 + vnoise(x * 2.1, y * 2.1) * 0.3 + vnoise(x * 4.3, y * 4.3) * 0.15;
+
+// ---------- elevation
+const raw = new Int16Array(Uint8Array.from(atob(DEM.data), c => c.charCodeAt(0)).buffer);
+const yOf = e => e > 0 ? 0.012 + e * EXAG / 1000 : Math.max(e, -120) * 0.004 - 0.06;
+const heights = Float32Array.from(raw, yOf);
+const gridXZ = (i, j) => [i / (GW - 1) * WKM - WKM / 2, j / (GH - 1) * HKM - HKM / 2];
+function groundY(x, z) {
+  const fi = (x + WKM / 2) / WKM * (GW - 1), fj = (z + HKM / 2) / HKM * (GH - 1);
+  const i = Math.max(0, Math.min(GW - 2, Math.floor(fi))), j = Math.max(0, Math.min(GH - 2, Math.floor(fj)));
+  const u = fi - i, v = fj - j, h = (a, b) => heights[b * GW + a];
+  return h(i, j) * (1 - u) * (1 - v) + h(i + 1, j) * u * (1 - v) + h(i, j + 1) * (1 - u) * v + h(i + 1, j + 1) * u * v;
+}
+
+// ---------- renderer
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'fixed', inset: '0', pointerEvents: 'none' });
+host.appendChild(labelRenderer.domElement);
+
+const HAZE = new THREE.Color('#d9ebef');
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(HAZE, 110, 240);
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.5, 900);
+const controls = new MapControls(camera, renderer.domElement);
+controls.screenSpacePanning = false; controls.zoomToCursor = true;
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 4; controls.maxDistance = 170;
+
+// warm late-afternoon sun, cool sky fill
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x8a7a55, 1.0));
+const sun = new THREE.DirectionalLight(0xffe2b0, 2.1);
+sun.position.set(-55, 60, 35); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 45, bottom: -45, near: 1, far: 220 });
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun);
+
+// soft 4-tone cel ramp
+const ramp = new THREE.DataTexture(new Uint8Array([105, 150, 205, 255]), 4, 1, THREE.RedFormat);
+ramp.minFilter = ramp.magFilter = THREE.LinearFilter; ramp.needsUpdate = true;
+const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: ramp, ...opts });
+
+// ---------- terrain colours: elevation + slope + painterly noise
+const C = s => new THREE.Color(s);
+const SAND = C('#f1ddaa'), MEADOW1 = C('#b9dc7c'), MEADOW2 = C('#8cc85e'), FOREST1 = C('#55a24a'), FOREST2 = C('#3b8441'),
+      DEEP = C('#2c6a3c'), MOSS = C('#6fa35a'), CLIFF = C('#2f5f48'), WARM = C('#d8c56f');
+const lerpC = (a, b, t) => a.clone().lerp(b, Math.min(1, Math.max(0, t)));
+function terrainColor(e, slope, x, z) {
+  let c;
+  if (e < 3) c = SAND.clone();
+  else if (e < 14) c = lerpC(SAND, MEADOW1, (e - 3) / 11);
+  else if (e < 260) c = lerpC(MEADOW1, MEADOW2, (e - 14) / 246);
+  else if (e < 560) c = lerpC(FOREST1, FOREST2, (e - 260) / 300);
+  else if (e < 950) c = lerpC(FOREST2, DEEP, (e - 560) / 390);
+  else c = lerpC(DEEP, MOSS, (e - 950) / 250);
+  if (e >= 3) {
+    c.lerp(CLIFF, Math.min(0.75, Math.max(0, (slope - 0.35) * 1.2)));            // fluted Koʻolau cliffs go deep teal-green
+    const n = fbm(x * 0.35, z * 0.35);
+    if (e < 300) c.lerp(WARM, Math.max(0, n - 0.58) * 1.3);                          // sun-dried meadow patches
+    c.offsetHSL((n - 0.5) * 0.03, 0, (fbm(x * 1.3 + 9, z * 1.3) - 0.5) * 0.09);      // brushy mottling
+  }
+  return c;
+}
+const geo = new THREE.PlaneGeometry(WKM, HKM, GW - 1, GH - 1);
+geo.rotateX(-Math.PI / 2);
+const pos = geo.attributes.position, cols = new Float32Array(pos.count * 3);
+const cell = WKM / (GW - 1);
+const slopeAt = (i, j) => {
+  const h = (a, b) => raw[Math.min(GH - 1, Math.max(0, b)) * GW + Math.min(GW - 1, Math.max(0, a))] * EXAG / 1000;
+  return Math.hypot(h(i + 1, j) - h(i - 1, j), h(i, j + 1) - h(i, j - 1)) / (2 * cell);
+};
+for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+  const k = j * GW + i; pos.setY(k, heights[k]);
+  const [x, z] = gridXZ(i, j);
+  terrainColor(raw[k], slopeAt(i, j), x, z).toArray(cols, k * 3);
+}
+geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+geo.computeVertexNormals();
+const terrain = new THREE.Mesh(geo, toon({ vertexColors: true }));
+terrain.receiveShadow = true; terrain.castShadow = true;
+scene.add(terrain);
+
+// ---------- trees: round clumps in the forest bands
+{
+  const spots = [];
+  for (let j = 1; j < GH - 1; j++) for (let i = 1; i < GW - 1; i++) {
+    const e = raw[j * GW + i]; if (e < 60 || e > 1000) continue;
+    const s = slopeAt(i, j); if (s > 0.9) continue;
+    const [x, z] = gridXZ(i, j);
+    const dens = fbm(x * 0.25 + 40, z * 0.25) + (e > 250 ? 0.18 : 0) - s * 0.15;
+    if (dens > 0.62 && hash(i, j) < 0.55) spots.push([x + (hash(j, i) - 0.5) * cell, z + (hash(i + 3, j) - 0.5) * cell, e]);
+  }
+  const g = new THREE.IcosahedronGeometry(0.16, 1);
+  const trees = new THREE.InstancedMesh(g, toon({ color: 0xffffff }), spots.length);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
+  spots.forEach(([x, z, e], n) => {
+    const s = 0.75 + hash(x, z) * 0.7;
+    m.compose(new THREE.Vector3(x, groundY(x, z) + 0.1 * s, z), q, new THREE.Vector3(s, s * 1.15, s));
+    trees.setMatrixAt(n, m);
+    trees.setColorAt(n, col.set(e > 500 ? '#2f7440' : '#3f8c45').offsetHSL((hash(z, x) - 0.5) * 0.04, 0, (hash(x + 1, z) - 0.5) * 0.1));
+  });
+  trees.castShadow = true; trees.receiveShadow = true;
+  scene.add(trees);
+}
+
+// ---------- ocean: shallow turquoise → deep blue, white foam at the shore (static)
+const depthTex = new THREE.DataTexture(Uint8Array.from(raw, e => Math.max(0, Math.min(255, Math.round((e + 60) / 120 * 255)))), GW, GH, THREE.RedFormat);
+depthTex.minFilter = depthTex.magFilter = THREE.LinearFilter; depthTex.needsUpdate = true;
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(700, 700, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+  uniforms: { depth: { value: depthTex }, size: { value: new THREE.Vector2(WKM, HKM) }, haze: { value: HAZE } },
+  vertexShader: `#include <common>
+#include <logdepthbuf_pars_vertex>
+varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
+#include <logdepthbuf_vertex>
+}`,
+  fragmentShader: `
+    #include <common>
+    #include <logdepthbuf_pars_fragment>
+    uniform sampler2D depth; uniform vec2 size; uniform vec3 haze; varying vec3 vW;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    void main(){
+      #include <logdepthbuf_fragment>
+      float dcam = length(cameraPosition - vW);
+      float detail = 1. - smoothstep(15., 60., dcam);
+      vec2 uv = (vW.xz + size*.5) / size;
+      float inside = step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
+      float e = mix(-60., texture2D(depth, uv).r*120.-60., inside);
+      vec3 shallow = vec3(.50,.88,.80), mid = vec3(.22,.70,.84), deep = vec3(.13,.43,.72);
+      vec3 c = mix(shallow, mid, smoothstep(-2., -14., e));
+      c = mix(c, deep, smoothstep(-14., -55., e));
+      float strokes = mix(.5, n(vW.xz*vec2(.5,1.4)), detail) * .5 + n(vW.xz*.12)*.5;
+      c *= .95 + strokes*.1;
+      float foam = smoothstep(-5., -1.2, e) * (.65 + .35*mix(.6, n(vW.xz*1.5), detail));
+      c = mix(c, vec3(.98,.98,.94), foam*.85);
+      c = mix(c, haze, smoothstep(90., 240., dcam));
+      gl_FragColor = vec4(c, 1.);
+    }`,
+}));
+sea.position.y = 0.0; scene.add(sea);
+
+// ---------- labels / tooltip helpers
+const label = (html, cls, x, y, z) => {
+  const el = document.createElement('div'); el.className = cls; el.innerHTML = html;
+  const o = new CSS2DObject(el); o.position.set(x, y, z); return o;
+};
+const tip = document.getElementById('tip');
+const withTip = (o, text) => {
+  o.element.addEventListener('mouseenter', () => { tip.innerHTML = text; tip.style.display = 'block'; });
+  o.element.addEventListener('mousemove', e => { tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; });
+  o.element.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  return o;
+};
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const fmt = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+const isHotel = s => s.lat === DATA.hotel.lat && s.lng === DATA.hotel.lng;
+const TYPE = { meal: 'Meal', hike: 'Hike', beach: 'Beach', sight: 'Sight', logistics: '' };
+const EMO = { d1: '✈️', d2: '⚓', d3: '🏍️', d4: '🐠', d5: '🐢', d6: '🏖️', d7: '🌋', d8: '👋' };
+
+[['North Shore', 21.655, -158.03], ['Honolulu', 21.33, -157.87], ['Kailua', 21.405, -157.75], ['Waiʻanae Range', 21.47, -158.15],
+ ['Koʻolau Range', 21.43, -157.83], ['Lāʻie', 21.655, -157.92], ['Hawaiʻi Kai', 21.29, -157.70]].forEach(([n, la, lo]) => {
+  const [x, z] = toXZ(la, lo); scene.add(label(n, 'region', x, groundY(x, z) + 1.6, z));
+});
+
+// hotel cottage + airport tag
+{
+  const [hx, hz] = toXZ(DATA.hotel.lat, DATA.hotel.lng), x = hx + 0.55, z = hz - 0.55, y = groundY(x, z);
+  const house = new THREE.Group();
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.6, 0.8), toon({ color: 0xfff4de }));
+  walls.position.y = 0.3;
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.55, 4), toon({ color: 0xd2694b }));
+  roof.position.y = 0.87; roof.rotation.y = Math.PI / 4;
+  house.add(walls, roof); house.position.set(x, y, z); house.traverse(m => { m.castShadow = true; });
+  scene.add(house);
+  scene.add(withTip(label('🏨 Hotel', 'bubble', x, y + 2.0, z), `<b>${esc(DATA.hotel.name)}</b><br>Home base, every night`));
+  const [ax, az] = toXZ(DATA.hnl.lat, DATA.hnl.lng);
+  scene.add(withTip(label('✈️ HNL', 'bubble', ax, groundY(ax, az) + 1.2, az), `<b>${esc(DATA.hnl.name)}</b><br>Arrival and departure`));
+}
+
+// ---------- cartoon car (top-down-readable, low-poly), parked until a stop is clicked
+function makeCar() {
+  const car = new THREE.Group();
+  const red = toon({ color: 0x2f74d6 }), glass = toon({ color: 0xbfe3f5 }), tyre = toon({ color: 0x2b2b2b }), white = toon({ color: 0xfff6e6 }), lamp = toon({ color: 0xffe27a });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.18, 0.95), red); body.position.y = 0.17;
+  const hood = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.3), red); hood.position.set(0, 0.28, 0.3);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.17, 0.46), white); cabin.position.set(0, 0.34, -0.06);
+  const wind = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.13, 0.02), glass); wind.position.set(0, 0.35, 0.175); wind.rotation.x = -0.35;
+  const rear = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.12, 0.02), glass); rear.position.set(0, 0.35, -0.3);
+  const roofTop = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.03, 0.4), red); roofTop.position.set(0, 0.44, -0.06);
+  car.add(body, hood, cabin, wind, rear, roofTop);
+  [[0.25, 0.3], [-0.25, 0.3], [0.25, -0.3], [-0.25, -0.3]].forEach(([wx, wz]) => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 12), tyre); w.rotation.z = Math.PI / 2; w.position.set(wx, 0.1, wz); car.add(w);
+  });
+  [0.15, -0.15].forEach(lx => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.02), lamp); l.position.set(lx, 0.2, 0.48); car.add(l); });
+  car.traverse(m => { m.castShadow = true; });
+  car.scale.setScalar(0.9);
+  return car;
+}
+const car = makeCar(); car.visible = false; scene.add(car);
+
+// ---------- days: route ribbons, pins, per-leg drive curves
+const ROUTE_HI = 0xe2553f, ROUTE_LO = 0xfff3d6;
+const drape = (geom) => {
+  const pts = []; let last = null;
+  geom.forEach(([la, lo]) => {
+    const [x, z] = toXZ(la, lo);
+    if (last && Math.hypot(x - last[0], z - last[1]) < 0.12) return;
+    last = [x, z]; pts.push(new THREE.Vector3(x, groundY(x, z) + 0.07, z));
+  });
+  if (pts.length < 2) { const [x, z] = toXZ(geom[0][0], geom[0][1]); pts.push(new THREE.Vector3(x + 0.01, groundY(x, z) + 0.07, z)); }
+  return pts;
+};
+const days = {};
+DATA.days.forEach(d => {
+  const pts = drape(d.route.geometry);
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(40, pts.length * 2), 0.05, 6, false), toon({ color: ROUTE_LO, transparent: true, opacity: 0.9 }));
+  const tubeHi = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(40, pts.length * 2), 0.1, 8, false), toon({ color: ROUTE_HI }));
+  tubeHi.visible = false; tubeHi.castShadow = true;
+  scene.add(tube, tubeHi);
+  const legs = d.route.leg_geoms.map(g => new THREE.CatmullRomCurve3(drape(g), false, 'centripetal'));
+
+  const pins = new THREE.Group(); pins.visible = false; const pinLabels = [];
+  const dots = new THREE.Group();
+  let n = 0;
+  d.stops.forEach((s, k) => {
+    if (isHotel(s)) return;
+    n += 1; s.n = n;
+    const [x, z] = toXZ(s.lat, s.lng), y = groundY(x, z);
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.3, 6), toon({ color: 0xfff6e6 }));
+    stick.position.set(x, y + 0.65, z); stick.castShadow = true;
+    const flag = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), toon({ color: s.fixed ? 0xe9a92b : ROUTE_HI }));
+    flag.position.set(x, y + 1.35, z); flag.castShadow = true;
+    const text = `<b>${s.time} ${esc(s.name)}</b>${s.fixed ? ' ⭐' : ''}<br>${d.label}${TYPE[s.type] ? ' · ' + TYPE[s.type] : ''}${s.info ? '<br>' + esc(s.info) : ''}<br><i>click to drive here</i>`;
+    const lab = withTip(label(String(n), 'pin' + (s.fixed ? ' star' : ''), x, y + 1.85, z), text);
+    lab.element.addEventListener('click', () => driveTo(d.key, k));
+    lab.visible = false; pinLabels.push(lab);
+    pins.add(stick, flag, lab);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 6), toon({ color: 0xe2553f }));
+    dot.position.set(x, y + 0.15, z); dots.add(dot);
+  });
+  scene.add(pins, dots);
+  days[d.key] = { d, curve, legs, tube, tubeHi, pins, pinLabels, dots, box: new THREE.Box3().setFromPoints(pts) };
+});
+
+// ---------- sidebar
+const boxEl = document.getElementById('days');
+DATA.days.forEach(d => {
+  const el = document.createElement('div'); el.className = 'day'; el.id = 'card-' + d.key;
+  let rows = '', li = 0;
+  const leg = () => { const m = d.route.legs[li++]; return m != null ? `<li class="leg"><span></span><span>🚗 ≈ ${fmt(m)}</span></li>` : ''; };
+  rows += `<li data-k="-1"><span class="n h">${d.start === 'HNL' ? '✈' : '⌂'}</span><span class="t"></span><span>${d.start === 'HNL' ? 'HNL airport' : 'Hotel'}</span></li>`;
+  d.stops.forEach((s, k) => {
+    rows += leg();
+    rows += isHotel(s)
+      ? `<li class="stop" data-k="${k}"><span class="n h">⌂</span><span class="t">${s.time}</span><span>${esc(s.name)}</span></li>`
+      : `<li class="stop" data-k="${k}"><span class="n${s.fixed ? ' gold' : ''}">${s.n}</span><span class="t">${s.time}</span><span class="${s.fixed ? 'fixed' : ''}">${esc(s.name)}${s.fixed ? ' ⭐' : ''}<span class="tag">${TYPE[s.type]}</span></span></li>`;
+  });
+  rows += leg();
+  const endT = '';
+  rows += `<li class="stop" data-k="${d.stops.length}"><span class="n h">${d.end === 'HNL' ? '✈' : '⌂'}</span><span class="t">${endT}</span><span>${d.end === 'HNL' ? 'HNL airport · fly home' : d.key === 'd1' ? 'Hotel check-in' : 'Back to hotel'}</span></li>`;
+  el.innerHTML = `<div class="top"><span class="label"><span class="emoji">${EMO[d.key] || ''}</span>${d.label}</span><span class="drive">🚗 ≈ ${fmt(d.route.total_min)}</span></div><div class="area">${esc(d.area)}</div><ol>${rows}</ol>`;
+  el.addEventListener('click', e => {
+    const row = e.target.closest('li.stop');
+    if (row && current === d.key) { driveTo(d.key, +row.dataset.k); return; }
+    if (current !== d.key) select(d.key);
+  });
+  boxEl.appendChild(el);
+});
+
+// ---------- car placement / driving
+const drive = { curve: null, t0: 0, dur: 0 };
+function placeCar(curve, u) {
+  const p = curve.getPointAt(u), ahead = curve.getPointAt(Math.min(1, u + 0.002)), back = curve.getPointAt(Math.max(0, u - 0.002));
+  car.position.copy(p).add(new THREE.Vector3(0, 0.02, 0));
+  const dir = ahead.clone().sub(back); dir.y = 0;
+  if (dir.lengthSq() > 1e-8) car.lookAt(car.position.clone().add(dir));
+}
+function markHere(key, k) {
+  document.querySelectorAll('#card-' + key + ' li').forEach(li => li.classList.toggle('here', +li.dataset.k === k));
+}
+function parkAtStart(key) {
+  const o = days[key]; drive.curve = null;
+  placeCar(o.legs[0], 0); car.visible = true; markHere(key, -1);
+}
+const infoEl = document.getElementById('info'), infoBody = document.getElementById('infoBody');
+document.getElementById('infoClose').addEventListener('click', () => { infoEl.style.display = 'none'; });
+function showInfo(d, k) {
+  const s = d.stops[k];
+  if (!s || isHotel(s) || !s.info) { infoEl.style.display = 'none'; return; }
+  const legMin = d.route.legs[k];
+  infoBody.innerHTML = `<h2>${s.n}. ${esc(s.name)}${s.fixed ? ' ⭐' : ''}</h2>
+    <div class="meta">${d.label} · ${s.time}${TYPE[s.type] ? ' · ' + TYPE[s.type] : ''}${legMin != null ? ' · 🚗 ≈ ' + fmt(legMin) + ' from previous stop' : ''}</div>
+    <p>${esc(s.info)}</p>${s.tips.length ? '<ul>' + s.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
+    ${s.nearby && s.nearby.length ? '<div class="near">Nearby</div><ul>' + s.nearby.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
+    <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`;
+  infoEl.style.display = 'block';
+}
+function driveTo(key, k) {
+  const o = days[key]; const leg = o.legs[k]; if (!leg) return;
+  showInfo(o.d, k);
+  const minutes = o.d.route.legs[k] || 5;
+  drive.curve = leg; drive.t0 = performance.now(); drive.dur = Math.min(6000, Math.max(1600, 1200 + minutes * 70));
+  drive.key = key; drive.k = k;
+  placeCar(leg, 0); car.visible = true;
+}
+
+// ---------- camera framing
+const fly = { from: null, to: null, t0: 0, dur: 1300 };
+const SIDE = () => innerWidth > 760 ? 1 : 0;
+function frame(box, instant) {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z, 8);
+  const dist = r * 1.15 + 6;
+  c.x -= SIDE() * r * 0.18;
+  const camPos = c.clone().add(new THREE.Vector3(-dist * 0.12, dist * 0.74, dist * 0.78));
+  if (instant) { controls.target.copy(c); camera.position.copy(camPos); controls.update(); return; }
+  fly.from = { p: camera.position.clone(), t: controls.target.clone() }; fly.to = { p: camPos, t: c }; fly.t0 = performance.now();
+}
+const islandBox = new THREE.Box3(new THREE.Vector3(-36, 0, -27), new THREE.Vector3(42, 1, 27));
+
+const order = DATA.days.map(d => d.key);
+let current = null, first = true;
+function select(key) {
+  current = key;
+  document.getElementById('allBtn').classList.toggle('active', key === null);
+  Object.values(days).forEach(o => {
+    const on = o.d.key === key;
+    document.getElementById('card-' + o.d.key).classList.toggle('active', on);
+    o.tubeHi.visible = on; o.pins.visible = on; o.pinLabels.forEach(l => l.visible = on);
+    o.tube.visible = !on; o.tube.material.opacity = key === null ? 0.9 : 0.35;
+    o.dots.visible = key === null;
+  });
+  infoEl.style.display = 'none';
+  if (key) parkAtStart(key); else { car.visible = false; drive.curve = null; }
+  frame(key === null ? islandBox : days[key].box, first);
+  if (key) document.getElementById('card-' + key).scrollIntoView({ block: 'nearest', behavior: first ? 'auto' : 'smooth' });
+  tip.style.display = 'none';
+}
+document.getElementById('allBtn').addEventListener('click', () => select(null));
+addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = current === null ? -1 : order.indexOf(current);
+  const j = e.key === 'ArrowRight' ? Math.min(i + 1, order.length - 1) : Math.max(i - 1, -1);
+  select(j < 0 ? null : order[j]);
+});
+const [h, hk] = location.hash.slice(1).split('/');
+select(order.includes(h) ? h : null); first = false;
+if (order.includes(h) && hk != null) setTimeout(() => driveTo(h, +hk), 300);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- rotate / tilt buttons (orbit the camera around the current target)
+const navAnim = { dTheta: 0, dPhi: 0, left: 0 };
+document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => {
+  const a = b.dataset.a;
+  if (a === 'reset') { select(current); return; }
+  navAnim.dTheta = a === 'left' ? Math.PI / 4 : a === 'right' ? -Math.PI / 4 : 0;
+  navAnim.dPhi = a === 'up' ? -0.18 : a === 'down' ? 0.18 : 0;
+  navAnim.left = 1; fly.to = null;
+}));
+const sph = new THREE.Spherical();
+function stepNav() {
+  if (navAnim.left <= 0) return;
+  const step = Math.min(navAnim.left, 0.08); navAnim.left -= step;
+  const off = camera.position.clone().sub(controls.target); sph.setFromVector3(off);
+  sph.theta += navAnim.dTheta * step;
+  sph.phi = Math.min(controls.maxPolarAngle, Math.max(0.15, sph.phi + navAnim.dPhi * step));
+  camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+}
+
+// ---------- render loop (no ambient animation: only camera moves and the car when asked)
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  if (drive.curve) {
+    const k = Math.min(1, (now - drive.t0) / drive.dur);
+    placeCar(drive.curve, ease(k));
+    if (k >= 1) { markHere(drive.key, drive.k); drive.curve = null; }
+  }
+  if (fly.to) {
+    const k = Math.min(1, (now - fly.t0) / fly.dur), e = ease(k);
+    camera.position.lerpVectors(fly.from.p, fly.to.p, e); controls.target.lerpVectors(fly.from.t, fly.to.t, e);
+    if (k >= 1) fly.to = null;
+  }
+  stepNav();
+  controls.update();
+  renderer.render(scene, camera); labelRenderer.render(scene, camera);
+});
+window.__debug = { driveTo, select };
+</script>
+</body>
+</html>
